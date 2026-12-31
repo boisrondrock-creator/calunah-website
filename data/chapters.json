@@ -10,7 +10,7 @@
       "iconEmoji": "🍎",
       "president": "Mackensdy Dorméus",
       "photo": "images/chapters/new-york.avif",
-      "contact": "newyork@calunah.org"
+      "contact": "ny@calunah.org"
     },
     {
       "city": "New England",
@@ -22,7 +22,7 @@
       "iconEmoji": "🦞",
       "president": "Gregory Meleance",
       "photo": "images/chapters/new-england.avif",
-      "contact": "newengland@calunah.org"
+      "contact": "ne@calunah.org"
     },
     {
       "city": "DMV Region",
@@ -46,7 +46,7 @@
       "iconEmoji": "🌴",
       "president": "Gregere Figaro",
       "photo": "images/chapters/south-florida.avif",
-      "contact": "southflorida@calunah.org"
+      "contact": "southfl@calunah.org"
     },
     {
       "city": "Central Florida",
@@ -58,7 +58,7 @@
       "iconEmoji": "🚀",
       "president": "Rose Ercie Louis",
       "photo": "images/chapters/central-florida.avif",
-      "contact": "centralflorida@calunah.org"
+      "contact": "centralfl@calunah.org"
     },
     {
       "city": "Georgia",
@@ -70,7 +70,7 @@
       "iconEmoji": "🍑",
       "president": "Rock E. Boisrond",
       "photo": "images/chapters/georgia.webp",
-      "contact": "georgia@calunah.org"
+      "contact": "ga@calunah.org"
     }
   ]
 }
