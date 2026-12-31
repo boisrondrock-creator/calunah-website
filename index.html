@@ -62,7 +62,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-  <link rel="stylesheet" href="css/style.css?v=2026123103">
+  <link rel="stylesheet" href="css/style.css?v=2026123104">
 </head>
 <body>
 
@@ -82,6 +82,20 @@
   </div>
   <button class="intro-sound" id="intro-sound" title="Toggle Sound"><i class="fas fa-volume-mute"></i></button>
   <button class="intro-skip" id="intro-skip">Skip &nbsp;<i class="fas fa-forward-step"></i></button>
+</div>
+
+<!-- ══ NEW YEAR WELCOME (shows once per visit, until January 31, 2027) ══ -->
+<div class="ny-modal" id="ny-modal" role="dialog" aria-modal="true" aria-labelledby="ny-modal-title" hidden>
+  <div class="ny-card">
+    <button type="button" class="ny-close" id="ny-close" aria-label="Close"><i class="fas fa-times"></i></button>
+    <p class="ny-eyebrow">CALUNAH</p>
+    <h2 class="ny-title" id="ny-modal-title" data-i18n="newyear.title">Happy New Year 2027</h2>
+    <div class="ny-frame">
+      <video id="ny-modal-video" playsinline preload="none" poster="images/keepsake-2027-poster.webp"></video>
+      <button type="button" class="ny-cta" id="ny-modal-watch"><i class="fas fa-volume-high"></i><span data-i18n="newyear.watch">Watch with Sound</span></button>
+    </div>
+    <button type="button" class="ny-continue" id="ny-continue" data-i18n="newyear.continue">Continue to the Website</button>
+  </div>
 </div>
 
 <!-- ══ NAVIGATION ══════════════════════════════════════ -->
@@ -176,7 +190,7 @@
     </div>
     <button class="hero-arrow" id="hero-next"><i class="fas fa-chevron-right"></i></button>
   </div>
-  <a href="#stats" class="scroll-cue">
+  <a href="#new-year" class="scroll-cue">
     <div class="scroll-mouse"><div class="scroll-wheel"></div></div><span>Scroll</span>
   </a>
 </section>
@@ -202,6 +216,24 @@
     </div>
   </div>
 </div>
+
+<!-- ══ NEW YEAR KEEPSAKE ═══════════════════════════════ -->
+<section id="new-year" class="section ny-section">
+  <div class="container">
+    <div class="section-head light" data-aos="fade-up">
+      <span class="section-badge gold" data-i18n="newyear.badge">New Year 2027</span>
+      <h2 class="section-title white" data-i18n="newyear.title">Happy New Year 2027</h2>
+      <div class="divider light"><span></span><i class="fas fa-star"></i><span></span></div>
+      <p class="section-sub white" data-i18n="newyear.sub">Our 2026 keepsake book: a year of service, remembrance and hope, with our wishes for 2027.</p>
+    </div>
+    <div class="ny-frame" data-aos="fade-up">
+      <video id="ny-video" playsinline preload="none" poster="images/keepsake-2027-poster.webp">
+        <source src="images/keepsake-2027.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="ny-cta" id="ny-play"><i class="fas fa-play"></i><span data-i18n="newyear.watch">Watch with Sound</span></button>
+    </div>
+  </div>
+</section>
 
 <!-- ══ STATS ═══════════════════════════════════════════ -->
 <section id="stats" class="stats-ribbon">
@@ -1565,7 +1597,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="js/years.js?v=1"></script>
 <script src="js/flipbook.js?v=20261231"></script>
-<script src="js/main.js?v=2026123106"></script>
+<script src="js/main.js?v=2026123107"></script>
 <!-- Donorbox widget — powers the "Donate Online" card -->
 <script src="https://donorbox.org/widget.js" paypalExpress="false"></script>
 

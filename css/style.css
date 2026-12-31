@@ -1857,3 +1857,40 @@ body:has(.navbar.scrolled) .memorial-bar{background:#04110a}
 @media (min-width:1001px){.stats-row .stat + .stat{border-left:1px solid rgba(201,162,39,.25)}}
 
 .footer{border-top:1px solid rgba(201,162,39,.4)}
+
+/* ════════════════════════════════════════
+   NEW YEAR 2027 KEEPSAKE VIDEO
+════════════════════════════════════════ */
+.ny-section{background:radial-gradient(ellipse at 50% 0%,rgba(201,162,39,.17),transparent 62%),linear-gradient(180deg,#071a0c 0%,#0f2e19 100%);border-bottom:1px solid rgba(201,162,39,.3)}
+.ny-frame{position:relative;max-width:980px;margin:0 auto;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#020a05;border:1px solid rgba(201,162,39,.5);box-shadow:0 0 0 8px rgba(201,162,39,.08),0 30px 70px rgba(0,0,0,.55)}
+.ny-frame video{display:block;width:100%;height:100%;object-fit:contain}
+.ny-cta{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:.6rem;padding:.75rem 1.6rem;border:0;border-radius:50px;background:linear-gradient(135deg,#f0d77c,#c9a227);color:#0d2016;font:800 .85rem var(--font-body,inherit);white-space:nowrap;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.5);transition:transform .2s ease,box-shadow .2s ease}
+.ny-cta:hover{transform:translateX(-50%) translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.ny-cta[hidden]{display:none}
+.ny-modal{position:fixed;inset:0;z-index:100001;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(2,10,5,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .4s ease}
+.ny-modal[hidden]{display:none}
+.ny-modal.open{opacity:1}
+.ny-card{position:relative;width:min(940px,100%);max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);overflow:auto;padding:1.6rem 1.5rem 1.2rem;text-align:center;border-radius:24px;background:linear-gradient(180deg,#12321c,#071a0c);border:1px solid rgba(201,162,39,.45);box-shadow:0 40px 90px rgba(0,0,0,.65);transform:translateY(18px) scale(.98);transition:transform .4s ease}
+.ny-modal.open .ny-card{transform:none}
+.ny-card .ny-frame{max-width:max(280px,calc((100vh - 260px) * 16 / 9))}
+.ny-eyebrow{margin:0;color:var(--gold-light);font-size:.68rem;font-weight:800;letter-spacing:.45em;text-transform:uppercase}
+.ny-title{margin:.3rem 0 1.1rem;padding:0 2.5rem;font-family:var(--font-head);font-size:clamp(1.5rem,4vw,2.35rem);line-height:1.2;color:var(--white)}
+.ny-close{position:absolute;top:.8rem;right:.8rem;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:1rem;cursor:pointer}
+.ny-close:hover{background:var(--gold);border-color:var(--gold);color:#0d2016}
+.ny-continue{margin-top:.9rem;padding:.4rem .8rem;border:0;background:none;color:rgba(255,255,255,.8);font:600 .85rem var(--font-body,inherit);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (max-width:600px){
+  .ny-section{padding:64px 0}
+  .ny-frame{border-radius:12px;box-shadow:0 0 0 4px rgba(201,162,39,.08),0 18px 40px rgba(0,0,0,.5)}
+  .ny-cta{padding:.45rem 1rem;font-size:.7rem;gap:.4rem;bottom:3%}
+  .ny-card{padding:1.3rem .8rem 1rem;border-radius:18px}
+}
+/* Phones held sideways: compact heading, bigger video */
+@media (max-height:500px){
+  .ny-card{padding:.7rem .8rem .35rem}
+  .ny-eyebrow{display:none}
+  .ny-title{margin:0 0 .5rem;font-size:1.15rem}
+  .ny-card .ny-frame{max-width:max(280px,calc((100vh - 130px) * 16 / 9))}
+  .ny-continue{margin-top:.35rem}
+  .ny-close{top:.4rem;right:.4rem;width:34px;height:34px}
+  .ny-card .ny-cta{padding:.45rem 1rem;font-size:.72rem}
+}

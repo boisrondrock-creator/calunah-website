@@ -484,6 +484,88 @@ const qsa = (sel, ctx) => [...(ctx || document).querySelectorAll(sel)];
 
 
 /* ============================================================
+   NEW YEAR 2027 KEEPSAKE VIDEO
+   ============================================================ */
+const NY_VIDEO       = 'images/keepsake-2027.mp4';
+const NY_POPUP_UNTIL = new Date(2027, 1, 1);   // the welcome window retires after January 31, 2027
+
+function initNewYear() {
+  /* Section player: the cover shows first, one press starts it with sound */
+  const video = qs('#ny-video');
+  const play  = qs('#ny-play');
+  if (video && play) {
+    play.addEventListener('click', () => video.play().catch(() => {}));
+    video.addEventListener('play', () => { play.hidden = true; video.controls = true; });
+  }
+
+  /* Welcome window: not for deep links, returns from other pages or ticket checkout */
+  const modal  = qs('#ny-modal');
+  const params = new URLSearchParams(location.search);
+  if (!modal || new Date() >= NY_POPUP_UNTIL || location.hash || params.get('ref') === 'back' || params.has('ticket')) return;
+  try { if (sessionStorage.getItem('calunah-ny2027')) return; } catch (e) {}
+
+  const clip  = qs('#ny-modal-video');
+  const watch = qs('#ny-modal-watch');
+  let lastFocus = null;
+
+  function close() {
+    modal.classList.remove('open');
+    clip.pause();
+    clip.removeAttribute('src');   // stops the download
+    clip.load();
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', onKey);
+    setTimeout(() => { modal.hidden = true; }, 400);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function onKey(e) {
+    if (e.key === 'Escape') return close();
+    if (e.key !== 'Tab') return;
+    const items = [...modal.querySelectorAll('button:not([hidden]), video[controls]')];
+    const first = items[0], last = items[items.length - 1];
+    if (!modal.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  function open() {
+    try { sessionStorage.setItem('calunah-ny2027', '1'); } catch (e) {}
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    void modal.offsetWidth;        // lets the fade in run
+    modal.classList.add('open');
+    clip.src = NY_VIDEO;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    const calm     = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!saveData && !calm) { clip.muted = true; clip.play().catch(() => {}); }
+    qs('#ny-close').focus();
+    document.addEventListener('keydown', onKey);
+  }
+
+  watch.addEventListener('click', () => {
+    watch.hidden  = true;
+    clip.controls = true;
+    clip.muted    = false;
+    clip.currentTime = 0;
+    clip.play().catch(() => {});
+  });
+  qs('#ny-close').addEventListener('click', close);
+  qs('#ny-continue').addEventListener('click', close);
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+
+  /* Wait for the opening animation to finish */
+  const splash = qs('#splash');
+  const timer  = setInterval(() => {
+    if (splash && splash.isConnected && !splash.classList.contains('hidden') && splash.style.display !== 'none') return;
+    clearInterval(timer);
+    setTimeout(open, 900);
+  }, 250);
+}
+
+
+/* ============================================================
    1. SPLASH SCREEN
    ============================================================ */
 function initSplash() {
@@ -3123,6 +3205,11 @@ const CALUNAH_LANG = {
     'committee.tier.officers': 'Executive Officers',
     'committee.tier.directors': 'Directors and Board Members',
     'committee.tier.advisors': 'Advisors and Consultants',
+    'newyear.badge':          'New Year 2027',
+    'newyear.title':          'Happy New Year 2027',
+    'newyear.sub':            'Our 2026 keepsake book: a year of service, remembrance and hope, with our wishes for 2027.',
+    'newyear.watch':          'Watch with Sound',
+    'newyear.continue':       'Continue to the Website',
     'role.chair':             'Chairwoman and Co-Founder',
     'role.president':         'Executive President',
     'role.vicePresident':     'Executive Vice President',
@@ -3501,6 +3588,11 @@ const CALUNAH_LANG = {
     'committee.tier.officers': 'Bureau Exécutif',
     'committee.tier.directors': 'Directeurs et Membres du Comité',
     'committee.tier.advisors': 'Conseillers et Consultants',
+    'newyear.badge':          'Nouvel An 2027',
+    'newyear.title':          'Bonne Année 2027',
+    'newyear.sub':            'Notre livre des souvenirs 2026 : une année de service, de mémoire et d’espérance, avec nos vœux pour 2027.',
+    'newyear.watch':          'Regarder avec le Son',
+    'newyear.continue':       'Continuer vers le Site',
     'role.chair':             'Présidente et Cofondatrice',
     'role.president':         'Présidence Exécutive',
     'role.vicePresident':     'Vice-Présidence Exécutive',
@@ -3879,6 +3971,11 @@ const CALUNAH_LANG = {
     'committee.tier.officers': 'Biwo Egzekitif',
     'committee.tier.directors': 'Direktè ak Manm Komite',
     'committee.tier.advisors': 'Konseye ak Konsiltan',
+    'newyear.badge':          'Nouvèl Ane 2027',
+    'newyear.title':          'Bòn Ane 2027',
+    'newyear.sub':            'Liv souvni nou pou 2026: yon ane sèvis, souvni ak espwa, ansanm ak ve nou pou 2027.',
+    'newyear.watch':          'Gade ak Son',
+    'newyear.continue':       'Ale sou Sit la',
     'role.chair':             'Prezidan Konsèy la ak Kofondatè',
     'role.president':         'Prezidan Egzekitif',
     'role.vicePresident':     'Vis-Prezidan Egzekitif',
@@ -4591,6 +4688,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   /* If arrived via a #hash (e.g. QR code), scroll to it after content builds */
   initHashLanding();
+
+  /* New Year 2027 keepsake video */
+  initNewYear();
 
   /* AI Writing Assistant */
   setTimeout(initAIAssist, 400); // slight delay so all forms are rendered
