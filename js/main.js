@@ -856,9 +856,15 @@ function buildCommittee() {
   const members = CALUNAH_CONFIG.committee || [];
   const inTier  = tier => members.filter(m => tierOf(m.role || '') === tier);
 
+  // English titles found in CALUNAH_LANG get translated; new ones simply stay as typed.
+  const roleKeys = Object.fromEntries(Object.entries(CALUNAH_LANG.en)
+    .filter(([k]) => k.startsWith('role.')).map(([k, v]) => [v.toLowerCase(), k]));
+  const roleKey  = m => roleKeys[(m.role || '').trim().toLowerCase()];
+  const roleAttr = m => roleKey(m) ? ` data-i18n="${roleKey(m)}"` : '';
+
   const portrait = (m, cls, extra = '') => `
     <div class="${cls}${m.photo ? ' person-lb-trigger' : ''}"
-         ${m.photo ? `data-lb-src="${m.photo}" data-lb-cap="${m.name} · ${m.role}"` : ''}>
+         ${m.photo ? `data-lb-src="${m.photo}" data-lb-cap="${m.name} · ${m.role}" data-lb-name="${m.name}" data-lb-key="${roleKey(m) || ''}"` : ''}>
       <img src="${m.photo || 'images/logo.png'}" alt="${m.name}" loading="lazy">
       ${extra}
     </div>`;
@@ -873,7 +879,7 @@ function buildCommittee() {
     <article class="chair-feature" data-aos="fade-up">
       ${portrait(m, 'chair-photo')}
       <div class="chair-body">
-        <div class="chair-role">${m.role}</div>
+        <div class="chair-role"${roleAttr(m)}>${m.role}</div>
         <h3 class="chair-name">${m.name}</h3>
         <span class="chair-rule"></span>
         <p class="chair-bio">${m.bio}</p>
@@ -885,7 +891,7 @@ function buildCommittee() {
   const card = (m, i) => `
     <article class="board-card" data-aos="fade-up" data-aos-delay="${(i % 4) * 80}">
       ${portrait(m, 'board-photo', `<p class="board-bio">${m.bio}</p>`)}
-      <div class="board-role">${m.role}</div>
+      <div class="board-role"${roleAttr(m)}>${m.role}</div>
       <h3 class="board-name">${m.name}</h3>
       ${contact(m)}
     </article>`;
@@ -924,7 +930,7 @@ function buildChapters() {
   grid.innerHTML = CALUNAH_CONFIG.chapters.map((ch, i) => `
     <article class="chapter-card" data-aos="fade-up" data-aos-delay="${(i % 2) * 100}">
       <div class="chapter-photo${ch.photo ? ' person-lb-trigger' : ''}"
-           ${ch.photo ? `data-lb-src="${ch.photo}" data-lb-cap="${ch.president} · ${ch.city} Chapter President" title="Click to enlarge photo"` : ''}>
+           ${ch.photo ? `data-lb-src="${ch.photo}" data-lb-cap="${ch.president} · ${ch.city} Chapter President" data-lb-name="${ch.president}" data-lb-key="chapters.president" data-lb-place="${ch.city}" title="Click to enlarge photo"` : ''}>
         <img src="${ch.photo || 'images/logo.png'}" alt="${ch.president}" loading="lazy"${ch.photo ? '' : ' class="is-logo"'}
              onerror="this.onerror=null;this.src='images/logo.png';this.className='is-logo';">
         ${ch.photo ? '<div class="person-zoom-hint"><i class="fas fa-search-plus"></i></div>' : ''}
@@ -1841,7 +1847,12 @@ function initLightbox() {
     const trigger = e.target.closest('.person-lb-trigger');
     if (!trigger) return;
     const src = trigger.dataset.lbSrc;
-    const cap = trigger.dataset.lbCap || '';
+    let cap = trigger.dataset.lbCap || '';
+    const { lbKey, lbName, lbPlace } = trigger.dataset;
+    const words = CALUNAH_LANG[CURRENT_LANG];
+    if (CURRENT_LANG !== 'en' && lbKey && words && words[lbKey]) {
+      cap = `${lbName} · ${words[lbKey]}${lbPlace ? ', ' + lbPlace : ''}`;
+    }
     if (src) openLightbox([{ src, caption: cap }], 0);
   });
 
@@ -3112,6 +3123,22 @@ const CALUNAH_LANG = {
     'committee.tier.officers': 'Executive Officers',
     'committee.tier.directors': 'Directors and Board Members',
     'committee.tier.advisors': 'Advisors and Consultants',
+    'role.chair':             'Chairwoman and Co-Founder',
+    'role.president':         'Executive President',
+    'role.vicePresident':     'Executive Vice President',
+    'role.secretary':         'Executive Secretary',
+    'role.asstSecretary':     'Assistant Secretary',
+    'role.treasurer':         'Executive Treasurer',
+    'role.financeController': 'Finance Controller',
+    'role.communications':    'Communications Director',
+    'role.membership':        'Membership Director',
+    'role.fundraising':       'Fundraising Director',
+    'role.it':                'IT Director',
+    'role.chaplain':          'Chaplain',
+    'role.boardMember':       'Executive Board Member',
+    'role.advisor':           'Advisor',
+    'role.itMedia':           'IT and Media Consultant',
+    'role.newsletter':        'E-Newsletter Consultant',
     /*, Chapters, */
     'chapters.badge':       'Around the World',
     'chapters.title':       'Chapter Presidents',
@@ -3474,11 +3501,27 @@ const CALUNAH_LANG = {
     'committee.tier.officers': 'Bureau Exécutif',
     'committee.tier.directors': 'Directeurs et Membres du Comité',
     'committee.tier.advisors': 'Conseillers et Consultants',
+    'role.chair':             'Présidente et Cofondatrice',
+    'role.president':         'Présidence Exécutive',
+    'role.vicePresident':     'Vice-Présidence Exécutive',
+    'role.secretary':         'Secrétariat Exécutif',
+    'role.asstSecretary':     'Secrétariat Adjoint',
+    'role.treasurer':         'Trésorerie Exécutive',
+    'role.financeController': 'Contrôle Financier',
+    'role.communications':    'Direction de la Communication',
+    'role.membership':        'Direction des Adhésions',
+    'role.fundraising':       'Direction de la Collecte de Fonds',
+    'role.it':                'Direction Informatique',
+    'role.chaplain':          'Aumônerie',
+    'role.boardMember':       'Membre du Comité Exécutif',
+    'role.advisor':           'Membre Consultatif',
+    'role.itMedia':           'Conseil Médias et Informatique',
+    'role.newsletter':        'Conseil pour le Bulletin Électronique',
     /*, Chapters, */
     'chapters.badge':       'À travers le monde',
     'chapters.title':       'Présidents de Chapitre',
     'chapters.sub':         'Les chapitres CALUNAH unissent notre famille d\'anciens élèves dans les villes, pays et continents',
-    'chapters.president':   'Président de chapitre',
+    'chapters.president':   'Président de Chapitre',
     'chapters.contact':     'Contacter le Chapitre',
     'chapters.cta':         'Démarrer un chapitre dans votre ville',
     /*, Donors, */
@@ -3836,11 +3879,27 @@ const CALUNAH_LANG = {
     'committee.tier.officers': 'Biwo Egzekitif',
     'committee.tier.directors': 'Direktè ak Manm Komite',
     'committee.tier.advisors': 'Konseye ak Konsiltan',
+    'role.chair':             'Prezidan Konsèy la ak Kofondatè',
+    'role.president':         'Prezidan Egzekitif',
+    'role.vicePresident':     'Vis-Prezidan Egzekitif',
+    'role.secretary':         'Sekretè Egzekitif',
+    'role.asstSecretary':     'Sekretè Adjwen',
+    'role.treasurer':         'Trezorye Egzekitif',
+    'role.financeController': 'Kontwolè Finansye',
+    'role.communications':    'Direktè Kominikasyon',
+    'role.membership':        'Direktè Adezyon',
+    'role.fundraising':       'Direktè Koleksyon Fon',
+    'role.it':                'Direktè Enfòmatik',
+    'role.chaplain':          'Omonye',
+    'role.boardMember':       'Manm Komite Egzekitif',
+    'role.advisor':           'Konseye',
+    'role.itMedia':           'Konsiltan Enfòmatik ak Medya',
+    'role.newsletter':        'Konsiltan Bilten Elektwonik',
     /*, Chapters, */
     'chapters.badge':       'Toupatou nan mond lan',
     'chapters.title':       'Prezidan Chapit',
     'chapters.sub':         'Chapit CALUNAH reyini fanmi alumni nou an nan vil, peyi ak kontinan',
-    'chapters.president':   'Prezidan chapit',
+    'chapters.president':   'Prezidan Chapit',
     'chapters.contact':     'Kontakte Chapit',
     'chapters.cta':         'Kòmanse yon chapit nan vil ou',
     /*, Donors, */

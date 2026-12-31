@@ -398,7 +398,7 @@ img{max-width:100%;display:block} a{text-decoration:none;color:inherit} ul{list-
 .chair-motto{font-family:var(--font-accent);font-style:italic;font-size:1.55rem;line-height:1.4;color:var(--gold-light);margin:1.4rem 0 1rem}
 .board-tier{margin-top:4.5rem}
 .board-tier-title{display:flex;align-items:center;justify-content:center;gap:1.25rem;margin-bottom:2.25rem;font-family:var(--font-accent);font-size:1.75rem;font-weight:600;line-height:1.2;text-align:center;color:var(--white);letter-spacing:.03em}
-.board-tier-title::before,.board-tier-title::after{content:'';flex:0 1 170px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,39,.75))}
+.board-tier-title::before,.board-tier-title::after{content:'';flex:1 1 0;max-width:170px;min-width:18px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,39,.75))}
 .board-tier-title::after{transform:scaleX(-1)}
 .board-row{--card:264px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);max-width:calc(var(--per-row) * var(--card) + (var(--per-row) - 1) * var(--gap));margin:0 auto}
 .board-row + .board-row{margin-top:var(--gap)}
@@ -415,7 +415,8 @@ img{max-width:100%;display:block} a{text-decoration:none;color:inherit} ul{list-
   .board-card:hover .board-bio,.board-card:focus-within .board-bio{opacity:1;transform:none}
 }
 @media (hover:none){.board-bio{padding:.7rem .5rem .2rem;background:var(--green-deeper)}}
-.board-role{margin-top:1rem;font-size:.64rem;font-weight:800;line-height:1.55;color:var(--gold-light);letter-spacing:.16em;text-transform:uppercase}
+/* Two lines are reserved for job titles (French and Creole ones wrap) so names stay level across a row */
+.board-role{display:flex;align-items:center;justify-content:center;min-height:3.1em;margin-top:1rem;font-size:.64rem;font-weight:800;line-height:1.55;color:var(--gold-light);letter-spacing:.16em;text-transform:uppercase}
 .board-name{font-family:var(--font-head);font-size:1.12rem;font-weight:700;line-height:1.3;color:var(--white);margin:.3rem 0 0}
 .board-card .committee-email{margin-top:auto;padding-top:.7rem}
 .committee-note{font-size:.82rem;color:rgba(255,255,255,.45);font-style:italic;text-align:center;margin-top:3rem}
@@ -429,10 +430,11 @@ img{max-width:100%;display:block} a{text-decoration:none;color:inherit} ul{list-
   .board-tier-title{font-size:1.4rem;gap:.75rem}
   .board-row{max-width:none}
   .board-row .board-card{flex:0 0 calc(50% - .4rem);padding:6px 6px 1rem;border-radius:16px}
-  .board-role{font-size:.56rem;letter-spacing:.1em}
+  .board-role{font-size:.56rem;letter-spacing:.1em;margin-top:.6rem}
   .board-name{font-size:.95rem}
   .board-row .board-bio{display:none}
 }
+@media (max-width:359px){.board-role{min-height:4.65em}}
 
 /* ════════════════════════════════════════
    CHAPTER PRESIDENTS
@@ -1262,7 +1264,7 @@ a.partner-card:hover .partner-name{color:var(--green)}
 /* ════════════════════════════════════════
    AI WRITING ASSISTANT PANEL
 ════════════════════════════════════════ */
-.ai-assist-panel{position:absolute;z-index:9100;background:#0d2016;border:1px solid rgba(201,162,39,.35);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.45);padding:0;overflow:hidden;min-width:260px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.ai-assist-panel{position:absolute;top:0;left:0;z-index:9100;background:#0d2016;border:1px solid rgba(201,162,39,.35);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.45);padding:0;overflow:hidden;min-width:260px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
 .ai-assist-panel.aip-visible{opacity:1;transform:translateY(0);pointer-events:auto}
 .aip-header{display:flex;align-items:center;gap:.5rem;padding:.55rem .85rem;background:rgba(201,162,39,.1);border-bottom:1px solid rgba(201,162,39,.18)}
 .aip-badge{display:flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:700;color:var(--gold);letter-spacing:.02em;flex:1}
