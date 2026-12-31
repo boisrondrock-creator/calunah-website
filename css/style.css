@@ -329,7 +329,6 @@ img{max-width:100%;display:block} a{text-decoration:none;color:inherit} ul{list-
 .person-zoom-hint{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s ease;pointer-events:none;z-index:5;border-radius:50%}
 .person-zoom-hint i{font-size:1.2rem;color:rgba(255,255,255,.9);filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 .person-lb-trigger:hover .person-zoom-hint{opacity:1}
-.chapter-president-photo.person-lb-trigger{overflow:hidden}
 
 /* ════════════════════════════════════════
    OUR HISTORY, TIMELINE
@@ -438,39 +437,54 @@ img{max-width:100%;display:block} a{text-decoration:none;color:inherit} ul{list-
 /* ════════════════════════════════════════
    CHAPTER PRESIDENTS
 ════════════════════════════════════════ */
-.chapters-section{background:linear-gradient(180deg,#ffffff 0%,#eef9f1 55%,#e1f3e7 100%);position:relative;overflow:hidden}
-/* soft bright color glows for a lively backdrop */
-.chapters-section::before{content:'';position:absolute;top:-120px;right:-100px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.16),transparent 70%);pointer-events:none}
-.chapters-section::after{content:'';position:absolute;bottom:-140px;left:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(45,145,71,.16),transparent 70%);pointer-events:none}
+.chapters-section{background:radial-gradient(ellipse 70% 38% at 50% 0%,rgba(201,162,39,.14),transparent 70%),linear-gradient(180deg,#fdfbf5 0%,#f4efe1 100%);position:relative;overflow:hidden}
 .chapters-section .container{position:relative;z-index:1}
-.chapters-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem}
-.chapters-grid .chapter-card{flex:0 0 calc(25% - 1.125rem)}
-/* Chapter cards, CSS custom props --ch-c1/--ch-c2 set per-card from JS */
-.chapter-card{--ch-c1:var(--green);--ch-c2:var(--gold);background:#fff;border-radius:18px;border:1px solid rgba(13,51,24,.06);box-shadow:0 8px 28px rgba(13,51,24,.10);overflow:hidden;text-align:center;transition:transform .38s cubic-bezier(.4,0,.2,1),box-shadow .38s ease}
-.chapter-card:hover{transform:translateY(-9px);box-shadow:0 22px 50px rgba(13,51,24,.20)}
-/* Vivid gradient banner in each chapter's colors */
-.chapter-banner{position:relative;height:86px;background:linear-gradient(135deg,var(--ch-c1),var(--ch-c2));display:flex;align-items:flex-start;justify-content:space-between;padding:.75rem .9rem;overflow:hidden}
-.chapter-banner::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 78% 0%,rgba(255,255,255,.32),transparent 62%);pointer-events:none}
-.chapter-icon-badge{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;color:var(--ch-c1);font-size:1.05rem;flex-shrink:0;box-shadow:0 3px 12px rgba(0,0,0,.22);position:relative;z-index:1;transition:transform .25s ease}
-.chapter-icon-badge.has-emoji{background:rgba(255,255,255,.95);border:none}
-.ch-badge-emoji{font-size:1.35rem;line-height:1}
-.chapter-card:hover .chapter-icon-badge{transform:scale(1.12) rotate(5deg)}
-.chapter-flag-wrap{display:flex;flex-direction:column;align-items:center;gap:.15rem;position:relative;z-index:1}
-.chapter-flag{font-size:1.7rem;line-height:1;filter:drop-shadow(0 1px 4px rgba(0,0,0,.3))}
-.chapter-abbr{font-size:.58rem;font-weight:800;color:#fff;letter-spacing:.1em;text-transform:uppercase;line-height:1;text-shadow:0 1px 4px rgba(0,0,0,.35)}
-/* President photo overlapping the banner */
-.chapter-president-photo{width:90px;height:90px;border-radius:50%;margin:-46px auto .7rem;overflow:hidden;border:4px solid #fff;background:linear-gradient(135deg,var(--ch-c1),var(--ch-c2));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.2);position:relative;z-index:2;transition:transform .3s ease,box-shadow .3s ease}
-.chapter-card:hover .chapter-president-photo{transform:scale(1.06);box-shadow:0 10px 28px rgba(0,0,0,.28)}
-.chapter-president-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
-.chapter-president-photo.ch-photo-fallback{background:linear-gradient(135deg,var(--ch-c1),var(--ch-c2))}
-.ch-photo-initials{font-family:var(--font-head);font-size:1.6rem;font-weight:900;color:#fff;letter-spacing:.03em;line-height:1;user-select:none}
-.chapter-card-body{padding:0 1.25rem 1.5rem}
-.chapter-city{font-family:var(--font-head);font-size:1.18rem;font-weight:800;color:var(--text);margin-bottom:.15rem}
-.chapter-country{font-size:.7rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:.95rem}
-.chapter-president-label{font-size:.66rem;font-weight:800;color:var(--ch-c1);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.28rem;display:flex;align-items:center;justify-content:center;gap:.35rem}
-.chapter-president-name{font-size:.98rem;font-weight:700;color:var(--text);margin-bottom:.9rem}
-.chapter-contact a{font-size:.76rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--ch-c1),var(--ch-c2));display:inline-flex;align-items:center;gap:.45rem;padding:.55rem 1.2rem;border-radius:50px;letter-spacing:.02em;box-shadow:0 5px 16px rgba(0,0,0,.14);transition:transform .25s ease,box-shadow .25s ease;text-decoration:none}
-.chapter-contact a:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.24)}
+/* Split cards: portrait on one side, details on the other. Incomplete rows stay centred. */
+.chapters-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.75rem;max-width:1120px;margin:0 auto}
+.chapter-card{flex:0 1 calc(50% - .875rem);min-width:0;display:flex;padding:10px;border-radius:22px;background:linear-gradient(145deg,#14391f 0%,#0b2513 55%,var(--green-deeper) 100%);border:1px solid rgba(201,162,39,.34);box-shadow:0 18px 40px rgba(13,51,24,.18);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.chapters-grid .chapter-card[data-aos]{transition-property:opacity,transform,border-color,box-shadow}
+.chapters-grid .chapter-card.aos-animate:hover{transform:translateY(-6px);border-color:rgba(232,197,71,.85);box-shadow:0 30px 60px rgba(13,51,24,.3)}
+.chapter-photo{position:relative;flex:0 0 43%;aspect-ratio:1/1;overflow:hidden;border-radius:14px;background:rgba(255,255,255,.06)}
+.chapter-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .8s ease}
+.chapter-photo img.is-logo{object-fit:contain;padding:18%}
+.chapter-card:hover .chapter-photo img{transform:scale(1.045)}
+.chapter-photo::after{content:'';position:absolute;inset:8px;border:1px solid rgba(232,197,71,.65);border-radius:9px;pointer-events:none;z-index:1}
+.chapter-photo .person-zoom-hint{border-radius:14px}
+.chapter-info{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:1rem .75rem 1rem 1.6rem;overflow:hidden}
+.chapter-info>*{position:relative;z-index:1}
+.chapter-info>.chapter-abbr{position:absolute;z-index:0;right:.25rem;bottom:-.7rem;font-family:var(--font-head);font-size:5.4rem;font-weight:900;line-height:1;color:rgba(232,197,71,.09);pointer-events:none;user-select:none}
+.chapter-region{font-size:.62rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.4rem}
+.chapter-city{font-family:var(--font-head);font-size:1.7rem;font-weight:700;color:var(--white);line-height:1.15}
+.chapter-rule{display:block;width:56px;height:2px;margin:.8rem 0;background:linear-gradient(90deg,var(--gold),transparent)}
+.chapter-president-label{font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.chapter-president-name{font-family:var(--font-accent);font-size:1.45rem;font-weight:600;line-height:1.25;color:var(--white);margin:.15rem 0 .9rem}
+.chapter-contact{display:inline-flex;align-items:center;gap:.6rem;padding:.55rem 1.1rem;border-radius:50px;border:1px solid rgba(232,197,71,.5);font-size:.72rem;font-weight:700;letter-spacing:.05em;color:var(--gold-light);transition:background .25s,border-color .25s,color .25s}
+.chapter-contact i{font-size:.65rem;transition:transform .25s}
+.chapter-contact:hover,.chapter-contact:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--green-deeper)}
+.chapter-contact:hover i{transform:translateX(3px)}
+.chapters-section .section-cta .btn{background:var(--green-dark);border-color:var(--gold);color:var(--gold-light)}
+.chapters-section .section-cta .btn:hover{background:var(--green-deeper);color:var(--white)}
+@media(max-width:1020px){
+  .chapter-card{flex-basis:100%;max-width:600px}
+}
+@media(max-width:560px){
+  .chapters-grid{gap:1rem}
+  .chapter-card{padding:7px;border-radius:18px}
+  .chapter-photo{flex-basis:42%;align-self:center;border-radius:12px}
+  .chapter-photo::after{inset:6px;border-radius:7px}
+  .chapter-info{padding:.6rem .25rem .6rem .95rem}
+  .chapter-info>.chapter-abbr{font-size:3.4rem;bottom:-.35rem}
+  .chapter-region{font-size:.54rem;letter-spacing:.14em}
+  .chapter-city{font-size:1.22rem}
+  .chapter-rule{margin:.55rem 0}
+  .chapter-president-label{font-size:.54rem;letter-spacing:.14em}
+  .chapter-president-name{font-size:1.15rem;margin-bottom:.65rem}
+  .chapter-contact{padding:.45rem .8rem;font-size:.66rem;gap:.45rem}
+}
+@media(max-width:359px){
+  .chapter-photo{flex-basis:36%}
+  .chapter-contact{border-radius:12px;letter-spacing:0;padding:.45rem .65rem}
+}
 
 /* ════════════════════════════════════════
    DONORS & PARTNERS
@@ -1293,7 +1307,6 @@ a.partner-card:hover .partner-name{color:var(--green)}
 ════════════════════════════════════════ */
 @media(max-width:1200px){
   .stats-row{grid-template-columns:repeat(3,1fr)}
-  .chapters-grid .chapter-card{flex:0 0 calc(33.333% - 1rem)}
   .membership-grid{grid-template-columns:repeat(2,1fr)}
   .footer-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
   .donate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1379,7 +1392,6 @@ a.partner-card:hover .partner-name{color:var(--green)}
   .donor-tiers{grid-template-columns:1fr}
 }
 @media(max-width:960px){
-  .chapters-grid .chapter-card{flex:0 0 calc(50% - .75rem)}
   .tl-item{grid-template-columns:40px 1fr;gap:0 1rem}
   .tl-dot{width:40px;height:40px}
   .timeline::before{left:20px}
@@ -1413,7 +1425,6 @@ a.partner-card:hover .partner-name{color:var(--green)}
   .gallery-grid{columns:2}
   .stats-row{grid-template-columns:repeat(2,1fr)} .stat+.stat::before{display:none}
   .membership-grid{grid-template-columns:1fr}
-  .chapters-grid .chapter-card{flex:0 0 100%}
   .footer-grid{grid-template-columns:1fr;gap:2rem}
   .form-row,.nl-row{grid-template-columns:1fr}
   .donate-grid{grid-template-columns:1fr}
@@ -1835,8 +1846,8 @@ body:has(.navbar.scrolled) .memorial-bar{background:#04110a}
 .divider i::before{content:none}
 
 /* Cards: softer depth, gold edge on hover */
-.work-card,.chapter-card{box-shadow:0 1px 2px rgba(13,51,24,.05),0 14px 36px rgba(13,51,24,.08)}
-.work-card:hover,.chapter-card:hover{border-color:rgba(201,162,39,.55);box-shadow:0 2px 4px rgba(13,51,24,.06),0 30px 60px rgba(13,51,24,.17)}
+.work-card{box-shadow:0 1px 2px rgba(13,51,24,.05),0 14px 36px rgba(13,51,24,.08)}
+.work-card:hover{border-color:rgba(201,162,39,.55);box-shadow:0 2px 4px rgba(13,51,24,.06),0 30px 60px rgba(13,51,24,.17)}
 
 /* Gold numerals in the stats ribbon */
 .stat-num{background:linear-gradient(180deg,#fff 35%,var(--gold-light));-webkit-background-clip:text;background-clip:text;color:transparent}

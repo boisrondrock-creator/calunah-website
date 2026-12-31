@@ -921,51 +921,26 @@ function buildChapters() {
   const grid = qs('#chapters-grid');
   if (!grid) return;
 
-  // Get initials from name (last word of first name + first letter of last)
-  const getInitials = name => {
-    const parts = name.replace(/^(Dr\.|Mme\.|M\.|Mr\.|Ms\.)\s*/i, '').split(' ');
-    return parts.length >= 2
-      ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
-      : parts[0].slice(0, 2).toUpperCase();
-  };
-
-  grid.innerHTML = CALUNAH_CONFIG.chapters.map((ch, i) => {
-    const initials = getInitials(ch.president);
-    const photoHtml = ch.photo
-      ? `<img src="${ch.photo}" alt="${ch.president}" loading="lazy"
-              onerror="this.parentElement.classList.add('ch-photo-fallback');this.remove();">`
-      : `<span class="ch-photo-initials">${initials}</span>`;
-    const badgeInner = ch.iconEmoji
-      ? `<span class="ch-badge-emoji">${ch.iconEmoji}</span>`
-      : `<i class="fas ${ch.icon}"></i>`;
-    return `
-    <div class="chapter-card" data-aos="fade-up" data-aos-delay="${(i % 4) * 70}"
-         style="--ch-c1:${ch.color1};--ch-c2:${ch.color2}">
-      <div class="chapter-banner">
-        <div class="chapter-icon-badge ${ch.iconEmoji ? 'has-emoji' : ''}">
-          ${badgeInner}
-        </div>
-        <div class="chapter-flag-wrap">
-          <span class="chapter-flag">${ch.flag}</span>
-          <span class="chapter-abbr">${ch.abbr}</span>
-        </div>
-      </div>
-      <div class="chapter-president-photo ${ch.photo ? 'person-lb-trigger' : 'ch-photo-fallback'}"
+  grid.innerHTML = CALUNAH_CONFIG.chapters.map((ch, i) => `
+    <article class="chapter-card" data-aos="fade-up" data-aos-delay="${(i % 2) * 100}">
+      <div class="chapter-photo${ch.photo ? ' person-lb-trigger' : ''}"
            ${ch.photo ? `data-lb-src="${ch.photo}" data-lb-cap="${ch.president} · ${ch.city} Chapter President" title="Click to enlarge photo"` : ''}>
-        ${photoHtml}
-        ${ch.photo ? `<div class="person-zoom-hint ch-zoom-hint"><i class="fas fa-search-plus"></i></div>` : ''}
+        <img src="${ch.photo || 'images/logo.png'}" alt="${ch.president}" loading="lazy"${ch.photo ? '' : ' class="is-logo"'}
+             onerror="this.onerror=null;this.src='images/logo.png';this.className='is-logo';">
+        ${ch.photo ? '<div class="person-zoom-hint"><i class="fas fa-search-plus"></i></div>' : ''}
       </div>
-      <div class="chapter-card-body">
+      <div class="chapter-info">
+        <span class="chapter-abbr" aria-hidden="true">${ch.abbr || ''}</span>
+        <p class="chapter-region">${ch.country}</p>
         <h3 class="chapter-city">${ch.city}</h3>
-        <span class="chapter-country">${ch.country}</span>
-        <div class="chapter-president-label"><i class="fas fa-user-tie"></i> Chapter President</div>
-        <div class="chapter-president-name">${ch.president}</div>
-        <div class="chapter-contact">
-          <a href="mailto:${ch.contact}"><i class="fas fa-envelope"></i> Contact Chapter</a>
-        </div>
+        <span class="chapter-rule"></span>
+        <p class="chapter-president-label" data-i18n="chapters.president">Chapter President</p>
+        <p class="chapter-president-name">${ch.president}</p>
+        <a class="chapter-contact" href="mailto:${ch.contact}">
+          <span data-i18n="chapters.contact">Contact Chapter</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
       </div>
-    </div>`;
-  }).join('');
+    </article>`).join('');
 }
 
 
@@ -4213,23 +4188,6 @@ function applyTranslation(lang) {
     if (val != null) el.placeholder = val;
   });
 
-  // Translate dynamically-built chapter cards
-  if (t['chapters.president']) {
-    qsa('.chapter-president-label').forEach(el => {
-      const icon = el.querySelector('i');
-      el.textContent = '';
-      if (icon) el.appendChild(icon);
-      el.appendChild(document.createTextNode(' ' + t['chapters.president']));
-    });
-  }
-  if (t['chapters.contact']) {
-    qsa('.chapter-contact a').forEach(el => {
-      const icon = el.querySelector('i');
-      el.textContent = '';
-      if (icon) el.appendChild(icon);
-      el.appendChild(document.createTextNode(' ' + t['chapters.contact']));
-    });
-  }
   if (t['committee.contact']) {
     qsa('.committee-email').forEach(el => {
       const icon = el.querySelector('i');
