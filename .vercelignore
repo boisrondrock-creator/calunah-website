@@ -2,3 +2,5 @@
 .env*
 .DS_Store
 NEW EXECUTIVES FOTOS
+# Internal High Tea photo review page, kept on this computer only
+review-temp.html
