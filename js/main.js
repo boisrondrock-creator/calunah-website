@@ -22,7 +22,7 @@ const CALUNAH_CONFIG = {
   /* ---------- Hero Stats ---------- */
   stats: [
     { value: 1993, label: 'Founded',            suffix: '',  icon: 'fas fa-calendar-alt'      },
-    { value: 30,   label: 'Years of Service',   suffix: '+', icon: 'fas fa-history'           },
+    { value: 33,   label: 'Years of Service',   suffix: '+', icon: 'fas fa-history'           },
     { value: 500,  label: 'Active Members',     suffix: '+', icon: 'fas fa-users'             },
     { value: 6,    label: 'Active Chapters',     suffix: '',  icon: 'fas fa-globe'             },
     { value: 100,  label: 'Projects Funded',    suffix: '+', icon: 'fas fa-hand-holding-heart'}
