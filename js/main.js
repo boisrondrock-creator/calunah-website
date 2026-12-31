@@ -22,7 +22,7 @@ const CALUNAH_CONFIG = {
   /* ---------- Hero Stats ---------- */
   stats: [
     { value: 1993, label: 'Founded',            suffix: '',  icon: 'fas fa-calendar-alt'      },
-    { value: 33,   label: 'Years of Service',   suffix: '+', icon: 'fas fa-history'           },
+    { value: window.CALUNAH_YEARS || 33, label: 'Years of Service',   suffix: '+', icon: 'fas fa-history'           },
     { value: 500,  label: 'Active Members',     suffix: '+', icon: 'fas fa-users'             },
     { value: 6,    label: 'Active Chapters',     suffix: '',  icon: 'fas fa-globe'             },
     { value: 100,  label: 'Projects Funded',    suffix: '+', icon: 'fas fa-hand-holding-heart'}
@@ -324,7 +324,7 @@ const CALUNAH_CONFIG = {
       flyer:       'images/events/saturdaygiving2026.jpg',
       tags:        ['Fundraiser', 'Giving', 'Scholarships', 'Virtual'],
       description: 'CALUNAH Executive presents Saturday Giving with the theme: Blooming Minds, Growing in Knowledge, Rooted in Faith. Your generosity funds scholarships and a Boys\' Dorm Worship Room at UNAH.',
-      fullInfo:    'CALUNAH Executive presents Saturday Giving with the theme: Blooming Minds, Growing in Knowledge, Rooted in Faith.\n\nSaturday, November 21st, 2026 | 5:00 PM to 7:30 PM\n\nOur Mission:\n• Scholarships: Investing in Students. Building Futures.\n• Boys\' Dorm Worship Room: Creating a Space for Faith, Prayer & Worship.\n\nWatch live on:\n📺 YouTube: @calunahexecutive4985\n📘 Facebook: @calunahexecutive\n\nSupport us at www.calunah.org/donate — Your Donation Matters!',
+      fullInfo:    'CALUNAH Executive presents Saturday Giving with the theme: Blooming Minds, Growing in Knowledge, Rooted in Faith.\n\nSaturday, November 21st, 2026 | 5:00 PM to 7:30 PM\n\nOur Mission:\n• Scholarships: Investing in Students. Building Futures.\n• Boys\' Dorm Worship Room: Creating a Space for Faith, Prayer & Worship.\n\nWatch live on:\n📺 YouTube: @calunahexecutive4985\n📘 Facebook: @calunahexecutive\n\nSupport us at www.calunah.org/donate. Your Donation Matters!',
       ticketUrl:   '',
       ctaLabel:    'Donate',
       upcoming:    true

@@ -225,7 +225,7 @@
   function updateUI() {
     if (twoPage) {
       const right = Math.min(current + 1, totalPages);
-      pagenum.textContent = right > current ? ('Pages ' + current + '–' + right) : ('Page ' + current);
+      pagenum.textContent = right > current ? ('Pages ' + current + '-' + right) : ('Page ' + current);
     } else {
       pagenum.textContent = 'Page ' + current;
     }
