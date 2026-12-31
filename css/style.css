@@ -329,7 +329,6 @@ img{max-width:100%;display:block} a{text-decoration:none;color:inherit} ul{list-
 .person-zoom-hint{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s ease;pointer-events:none;z-index:5;border-radius:50%}
 .person-zoom-hint i{font-size:1.2rem;color:rgba(255,255,255,.9);filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 .person-lb-trigger:hover .person-zoom-hint{opacity:1}
-.committee-photo-wrap.person-lb-trigger{border-radius:50%}
 .chapter-president-photo.person-lb-trigger{overflow:hidden}
 
 /* ════════════════════════════════════════
@@ -386,26 +385,55 @@ img{max-width:100%;display:block} a{text-decoration:none;color:inherit} ul{list-
 /* ════════════════════════════════════════
    EXECUTIVE COMMITTEE
 ════════════════════════════════════════ */
-.committee-section{background:var(--green-deeper);position:relative;overflow:hidden}
-.committee-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
-.committee-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-lg);padding:1.75rem 1.25rem;text-align:center;transition:var(--transition)}
-.committee-card:hover{background:rgba(255,255,255,.08);border-color:rgba(201,162,39,.3);transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.3)}
-/* Committee photo wrapper, positions the role-icon badge */
-.committee-photo-wrap{position:relative;width:100px;margin:0 auto 1.1rem}
-.committee-photo{width:100px;height:100px;border-radius:50%;border:3px solid rgba(201,162,39,.45);overflow:hidden;background:linear-gradient(135deg,var(--green),var(--green-light));display:flex;align-items:center;justify-content:center;color:var(--gold);transition:var(--transition);box-shadow:0 4px 18px rgba(0,0,0,.35)}
-.committee-photo.photo-fallback{background:linear-gradient(135deg,var(--green),var(--green-light))}
-.committee-card:hover .committee-photo{border-color:var(--gold);box-shadow:0 0 24px rgba(201,162,39,.45),0 4px 20px rgba(0,0,0,.35)}
-/* Actual uploaded photo */
-.committee-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;border-radius:50%}
-/* Initials fallback */
-.committee-initials{font-family:var(--font-head);font-size:1.75rem;font-weight:900;color:var(--gold);letter-spacing:.04em;line-height:1;user-select:none}
-/* Role icon badge, bottom-right of photo circle */
-.committee-role-badge{position:absolute;bottom:2px;right:2px;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:var(--green-dark);display:flex;align-items:center;justify-content:center;font-size:.62rem;border:2.5px solid var(--green-deeper);box-shadow:0 2px 8px rgba(0,0,0,.4);transition:transform .25s ease}
-.committee-card:hover .committee-role-badge{transform:scale(1.15)}
-.committee-role{font-size:.68rem;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;margin-bottom:.3rem}
-.committee-name{font-family:var(--font-head);font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
-.committee-bio{font-size:.78rem;color:rgba(255,255,255,.5);line-height:1.6}
-.committee-note{font-size:.82rem;color:rgba(255,255,255,.4);font-style:italic;text-align:center;margin-top:2rem}
+.committee-section{background:radial-gradient(ellipse 90% 45% at 50% 0%,#11361c 0%,var(--green-deeper) 70%);position:relative;overflow:hidden}
+.board{position:relative;--gap:1.75rem}
+.chair-feature{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:3.5rem;align-items:center;max-width:1000px;margin:0 auto;padding:2.25rem;border-radius:26px;background:linear-gradient(135deg,rgba(201,162,39,.14),rgba(255,255,255,.025) 55%);border:1px solid rgba(201,162,39,.32);box-shadow:0 32px 80px rgba(0,0,0,.45)}
+.chair-photo,.board-photo{position:relative;overflow:hidden;background:rgba(255,255,255,.06)}
+.chair-photo{border-radius:16px}
+.chair-photo img,.board-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block}
+.chair-photo::after{content:'';position:absolute;inset:12px;border:1px solid rgba(232,197,71,.55);border-radius:8px;pointer-events:none}
+.chair-role{font-size:.74rem;font-weight:800;color:var(--gold-light);letter-spacing:.22em;text-transform:uppercase;margin-bottom:.8rem}
+.chair-name{font-family:var(--font-head);font-size:clamp(2rem,3.4vw,2.8rem);font-weight:700;color:var(--white);line-height:1.15}
+.chair-rule{display:block;width:84px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:1.4rem 0}
+.chair-bio{font-size:.95rem;color:rgba(255,255,255,.72)}
+.chair-motto{font-family:var(--font-accent);font-style:italic;font-size:1.55rem;line-height:1.4;color:var(--gold-light);margin:1.4rem 0 1rem}
+.board-tier{margin-top:4.5rem}
+.board-tier-title{display:flex;align-items:center;justify-content:center;gap:1.25rem;margin-bottom:2.25rem;font-family:var(--font-accent);font-size:1.75rem;font-weight:600;line-height:1.2;text-align:center;color:var(--white);letter-spacing:.03em}
+.board-tier-title::before,.board-tier-title::after{content:'';flex:0 1 170px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,39,.75))}
+.board-tier-title::after{transform:scaleX(-1)}
+.board-row{--card:264px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);max-width:calc(var(--per-row) * var(--card) + (var(--per-row) - 1) * var(--gap));margin:0 auto}
+.board-row + .board-row{margin-top:var(--gap)}
+.board-row--lead{--card:312px}
+.board-row--compact{--card:240px}
+.board-card{flex:0 1 var(--card);min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 10px 1.2rem;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(201,162,39,.2);transition:transform var(--transition),border-color var(--transition),box-shadow var(--transition)}
+.board-card:hover{transform:translateY(-8px);border-color:rgba(232,197,71,.65);box-shadow:0 26px 54px rgba(0,0,0,.45)}
+.board-photo{width:100%;border-radius:12px}
+.board-photo img{transition:transform .7s ease}
+.board-card:hover .board-photo img{transform:scale(1.05)}
+.board-bio{position:relative;font-size:.76rem;line-height:1.6;color:rgba(255,255,255,.88)}
+@media (hover:hover){
+  .board-bio{position:absolute;left:0;right:0;bottom:0;padding:3.5rem 1rem 1rem;background:linear-gradient(transparent,rgba(4,18,9,.94) 45%);opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease}
+  .board-card:hover .board-bio,.board-card:focus-within .board-bio{opacity:1;transform:none}
+}
+@media (hover:none){.board-bio{padding:.7rem .5rem .2rem;background:var(--green-deeper)}}
+.board-role{margin-top:1rem;font-size:.64rem;font-weight:800;line-height:1.55;color:var(--gold-light);letter-spacing:.16em;text-transform:uppercase}
+.board-name{font-family:var(--font-head);font-size:1.12rem;font-weight:700;line-height:1.3;color:var(--white);margin:.3rem 0 0}
+.board-card .committee-email{margin-top:auto;padding-top:.7rem}
+.committee-note{font-size:.82rem;color:rgba(255,255,255,.45);font-style:italic;text-align:center;margin-top:3rem}
+@media (max-width:860px){
+  .chair-feature{grid-template-columns:1fr;gap:1.75rem;max-width:460px;padding:1.1rem 1.1rem 1.6rem;text-align:center}
+  .chair-rule{margin:1.1rem auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+}
+@media (max-width:600px){
+  .board{--gap:.8rem}
+  .board-tier{margin-top:3.25rem}
+  .board-tier-title{font-size:1.4rem;gap:.75rem}
+  .board-row{max-width:none}
+  .board-row .board-card{flex:0 0 calc(50% - .4rem);padding:6px 6px 1rem;border-radius:16px}
+  .board-role{font-size:.56rem;letter-spacing:.1em}
+  .board-name{font-size:.95rem}
+  .board-row .board-bio{display:none}
+}
 
 /* ════════════════════════════════════════
    CHAPTER PRESIDENTS
@@ -1265,7 +1293,6 @@ a.partner-card:hover .partner-name{color:var(--green)}
 ════════════════════════════════════════ */
 @media(max-width:1200px){
   .stats-row{grid-template-columns:repeat(3,1fr)}
-  .committee-grid{grid-template-columns:repeat(3,1fr)}
   .chapters-grid .chapter-card{flex:0 0 calc(33.333% - 1rem)}
   .membership-grid{grid-template-columns:repeat(2,1fr)}
   .footer-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
@@ -1352,7 +1379,6 @@ a.partner-card:hover .partner-name{color:var(--green)}
   .donor-tiers{grid-template-columns:1fr}
 }
 @media(max-width:960px){
-  .committee-grid{grid-template-columns:repeat(2,1fr)}
   .chapters-grid .chapter-card{flex:0 0 calc(50% - .75rem)}
   .tl-item{grid-template-columns:40px 1fr;gap:0 1rem}
   .tl-dot{width:40px;height:40px}
@@ -1386,7 +1412,7 @@ a.partner-card:hover .partner-name{color:var(--green)}
   .events-grid,.work-grid,.videos-grid{grid-template-columns:1fr}
   .gallery-grid{columns:2}
   .stats-row{grid-template-columns:repeat(2,1fr)} .stat+.stat::before{display:none}
-  .membership-grid,.committee-grid{grid-template-columns:1fr}
+  .membership-grid{grid-template-columns:1fr}
   .chapters-grid .chapter-card{flex:0 0 100%}
   .footer-grid{grid-template-columns:1fr;gap:2rem}
   .form-row,.nl-row{grid-template-columns:1fr}
@@ -1773,10 +1799,11 @@ a.partner-card:hover .partner-name{color:var(--green)}
 }
 .memorial-bar .mem-link:hover{background:rgba(201,162,39,.25);color:#fff}
 /* push navbar below the memorial bar — height set dynamically by JS */
-.navbar{top:38px!important}
+.navbar{top:38px}
 @media(max-width:600px){
-  .memorial-bar{font-size:.68rem;gap:.5rem;padding:.45rem .75rem}
-  .navbar{top:52px!important}
+  .memorial-bar{font-size:.68rem;gap:.5rem;padding:.45rem .75rem;flex-wrap:nowrap}
+  .memorial-bar .mem-detail{display:none}
+  .navbar{top:52px}
 }
 
 /* SMS consent checkbox (A2P 10DLC compliant) */
@@ -1786,3 +1813,34 @@ a.partner-card:hover .partner-name{color:var(--green)}
 .sms-consent-text{font-size:.78rem;line-height:1.65;color:var(--text-light)}
 .sms-consent-text a{color:var(--green);text-decoration:underline}
 .sms-consent-text strong{color:var(--text);font-weight:700}
+
+/* ══════════════════════════════════════════════════════
+   PREMIUM POLISH (headings, header, cards, stats, footer)
+══════════════════════════════════════════════════════ */
+::selection{background:rgba(201,162,39,.35)}
+html{scrollbar-color:var(--gold-dark) var(--green-deeper)}
+
+/* Header stays solid and readable over light sections */
+.navbar.scrolled{background:rgba(6,22,11,.95);box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.memorial-bar{transition:background .45s ease}
+body:has(.navbar.scrolled) .memorial-bar{background:#04110a}
+
+/* Section headings */
+.section-head .section-badge{display:inline-flex;align-items:center;gap:.9rem;padding:0;background:none;border-radius:0;color:var(--gold-dark);letter-spacing:.32em}
+.section-head .section-badge.gold{background:none;color:var(--gold-light)}
+.section-head .section-badge::before,.section-head .section-badge::after{content:'';position:static;width:36px;height:1px;background:currentColor;opacity:.6;animation:none;transform:none}
+.section-title{letter-spacing:-.01em;text-wrap:balance}
+.divider span{width:76px;height:1px}
+.divider i{width:7px;height:7px;font-size:0;background:var(--gold);transform:rotate(45deg);animation:none}
+.divider i::before{content:none}
+
+/* Cards: softer depth, gold edge on hover */
+.work-card,.chapter-card{box-shadow:0 1px 2px rgba(13,51,24,.05),0 14px 36px rgba(13,51,24,.08)}
+.work-card:hover,.chapter-card:hover{border-color:rgba(201,162,39,.55);box-shadow:0 2px 4px rgba(13,51,24,.06),0 30px 60px rgba(13,51,24,.17)}
+
+/* Gold numerals in the stats ribbon */
+.stat-num{background:linear-gradient(180deg,#fff 35%,var(--gold-light));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat:hover .stat-num{text-shadow:none}
+@media (min-width:1001px){.stats-row .stat + .stat{border-left:1px solid rgba(201,162,39,.25)}}
+
+.footer{border-top:1px solid rgba(201,162,39,.4)}

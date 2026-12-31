@@ -62,7 +62,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-  <link rel="stylesheet" href="css/style.css?v=20261106">
+  <link rel="stylesheet" href="css/style.css?v=20261231">
 </head>
 <body>
 
@@ -141,7 +141,7 @@
 <!-- ══ MEMORIAL ANNOUNCEMENT ══════════════════════════ -->
 <div class="memorial-bar">
   <span class="mem-candle">🕯</span>
-  <span class="mem-text">In Loving Memory of <strong>Dr. Japhe Roberne Saint Louis</strong>, Co-Founder &amp; Chairman of CALUNAH &nbsp;|&nbsp; May 25, 1948 · July 25, 2026</span>
+  <span class="mem-text">In Loving Memory of <strong>Dr. Japhe Roberne Saint Louis</strong><span class="mem-detail">, Co-Founder &amp; Chairman of CALUNAH &nbsp;|&nbsp; May 25, 1948 · July 25, 2026</span></span>
   <a href="memorial.html" class="mem-link" id="view-tribute-btn">View Tribute</a>
 </div>
 
@@ -525,7 +525,7 @@
       <div class="divider light"><span></span><i class="fas fa-users-cog"></i><span></span></div>
       <p class="section-sub white" data-i18n="committee.sub">Dedicated leaders serving our alumni community with integrity and vision</p>
     </div>
-    <div class="committee-grid" id="committee-grid">
+    <div class="board" id="committee-grid">
       <!-- Built dynamically from JS config -->
     </div>
     <div class="section-cta" data-aos="fade-up">
@@ -1564,7 +1564,7 @@
 <!-- PDF.js — renders the magazine pages for the flipbook reader -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="js/flipbook.js?v=20260602f"></script>
-<script src="js/main.js?v=20261105"></script>
+<script src="js/main.js?v=20261231"></script>
 <!-- Donorbox widget — powers the "Donate Online" card -->
 <script src="https://donorbox.org/widget.js" paypalExpress="false"></script>
 
@@ -1601,6 +1601,7 @@
   }
   reposition();
   window.addEventListener('resize', reposition);
+  if (window.ResizeObserver) new ResizeObserver(reposition).observe(bar);
 })();
 </script>
 

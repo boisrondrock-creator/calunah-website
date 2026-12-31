@@ -1,20 +1,20 @@
 {
   "committee": [
     {
-      "name": "Dr. Roberne J. Saint Louis",
-      "role": "Chairman",
+      "name": "Lynouse D. Saint Louis",
+      "role": "Chairwoman and Co-Founder",
       "icon": "fa-gavel",
       "bio": "Providing leadership and governance oversight for CALUNAH, guiding the organization's strategic vision and institutional integrity.",
-      "photo": "images/team/chairman.avif",
-      "email": "chairman@calunah.org",
-      "initials": "RS"
+      "photo": "images/team/2027/chairwoman.webp",
+      "email": "editor@calunah.org",
+      "initials": "LS"
     },
     {
       "name": "Nadine Benoit",
       "role": "Executive President",
       "icon": "fa-crown",
       "bio": "Leading CALUNAH's mission to unite and empower UNAH alumni worldwide through education, fellowship, and dedicated service.",
-      "photo": "images/team/president.avif",
+      "photo": "images/team/2027/president.webp",
       "email": "president@calunah.org",
       "initials": "NB"
     },
@@ -23,7 +23,7 @@
       "role": "Executive Vice President",
       "icon": "fa-shield-halved",
       "bio": "Supporting organizational leadership, coordinating chapter development, and ensuring CALUNAH's vision is executed across all regions.",
-      "photo": "images/team/vp.avif",
+      "photo": "images/team/2027/vice-president.webp",
       "email": "vp@calunah.org",
       "initials": "EO"
     },
@@ -41,7 +41,7 @@
       "role": "Assistant Secretary",
       "icon": "fa-file-lines",
       "bio": "Assisting in the management of organizational records, meeting minutes, and administrative communications.",
-      "photo": "images/team/asst-secretary.avif",
+      "photo": "images/team/2027/asst-secretary.webp",
       "email": "asst.secretary@calunah.org",
       "initials": "VB"
     },
@@ -68,7 +68,7 @@
       "role": "Communications Director",
       "icon": "fa-bullhorn",
       "bio": "Amplifying CALUNAH's voice through digital media, newsletters, and strategic communications campaigns across the diaspora.",
-      "photo": "images/team/communications-director.avif",
+      "photo": "images/team/2027/communications.webp",
       "email": "comms@calunah.org",
       "initials": "MB"
     },
@@ -77,36 +77,27 @@
       "role": "Membership Director",
       "icon": "fa-users",
       "bio": "Growing and strengthening our member community through engagement, recruitment, and retention strategies across all chapters.",
-      "photo": "images/team/membership-director.avif",
+      "photo": "images/team/2027/membership.webp",
       "email": "membership@calunah.org",
       "initials": "IC"
+    },
+    {
+      "name": "Marthejerry Leveille",
+      "role": "Fundraising Director",
+      "icon": "fa-hand-holding-heart",
+      "bio": "Leading fundraising campaigns and donor outreach that support scholarships and student programs at UNAH.",
+      "photo": "images/team/2027/fundraising.webp",
+      "email": "",
+      "initials": "ML"
     },
     {
       "name": "Rock E. Boisrond",
       "role": "IT Director",
       "icon": "fa-laptop-code",
       "bio": "Leading CALUNAH's digital infrastructure, website development, and technology initiatives to advance the organization's online presence.",
-      "photo": "images/team/it-director.webp",
+      "photo": "images/team/2027/it-director.webp",
       "email": "it@calunah.org",
       "initials": "RB"
-    },
-    {
-      "name": "Lynouse D. Saint Louis",
-      "role": "Executive Editor",
-      "icon": "fa-pen-nib",
-      "bio": "Curating and editing CALUNAH's publications, ensuring high-quality content that reflects the organization's mission and values.",
-      "photo": "images/team/editor.avif",
-      "email": "editor@calunah.org",
-      "initials": "LS"
-    },
-    {
-      "name": "Gueus Robert",
-      "role": "Newsletter Editor-in-Chief",
-      "icon": "fa-newspaper",
-      "bio": "Producing CALUNAH's quarterly newsletter, connecting alumni worldwide with news, events, and inspiring stories from the community.",
-      "photo": "images/team/newsletter-editor.avif",
-      "email": "newsletter@calunah.org",
-      "initials": "GR"
     },
     {
       "name": "Judith Jean-Baptiste",
@@ -116,6 +107,15 @@
       "photo": "images/team/chaplain.avif",
       "email": "chaplain@calunah.org",
       "initials": "JJ"
+    },
+    {
+      "name": "Mackensdy Dorméus",
+      "role": "Executive Board Member",
+      "icon": "fa-user-tie",
+      "bio": "Serving on the Executive Board while leading the New York Chapter as its President.",
+      "photo": "images/team/2027/board-member.webp",
+      "email": "newyork@calunah.org",
+      "initials": "MD"
     },
     {
       "name": "Becel Dubreuze Jr.",
@@ -134,6 +134,24 @@
       "photo": "images/team/advisor-huguette.avif",
       "email": "advisors@calunah.org",
       "initials": "HP"
+    },
+    {
+      "name": "Assel Jean-Pierre Sr.",
+      "role": "IT and Media Consultant",
+      "icon": "fa-video",
+      "bio": "Advising CALUNAH on information technology and media, from digital tools to the way our story is shared.",
+      "photo": "images/team/2027/it-media.webp",
+      "email": "",
+      "initials": "AJ"
+    },
+    {
+      "name": "Gueus Robert",
+      "role": "E-Newsletter Consultant",
+      "icon": "fa-newspaper",
+      "bio": "Lending editorial counsel to CALUNAH's e-newsletter, sharing news, events and stories with alumni worldwide.",
+      "photo": "images/team/newsletter-editor.avif",
+      "email": "newsletter@calunah.org",
+      "initials": "GR"
     }
   ]
 }

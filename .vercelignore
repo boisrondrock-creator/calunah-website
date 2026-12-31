@@ -1,0 +1,4 @@
+# Never upload secrets or raw source media
+.env*
+.DS_Store
+NEW EXECUTIVES FOTOS

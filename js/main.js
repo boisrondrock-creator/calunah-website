@@ -31,20 +31,20 @@ const CALUNAH_CONFIG = {
   /* ---------- Executive Committee ---------- */
   committee: [
     {
-      name:     'Dr. Roberne J. Saint Louis',
-      role:     'Chairman',
+      name:     'Lynouse D. Saint Louis',
+      role:     'Chairwoman and Co-Founder',
       icon:     'fa-gavel',
       bio:      'Providing leadership and governance oversight for CALUNAH, guiding the organization\'s strategic vision and institutional integrity.',
-      photo:    'images/team/chairman.avif',
-      email:    'chairman@calunah.org',
-      initials: 'RS'
+      photo:    'images/team/2027/chairwoman.webp',
+      email:    'editor@calunah.org',
+      initials: 'LS'
     },
     {
       name:     'Nadine Benoit',
       role:     'Executive President',
       icon:     'fa-crown',
       bio:      'Leading CALUNAH\'s mission to unite and empower UNAH alumni worldwide through education, fellowship, and dedicated service.',
-      photo:    'images/team/president.avif',
+      photo:    'images/team/2027/president.webp',
       email:    'president@calunah.org',
       initials: 'NB'
     },
@@ -53,7 +53,7 @@ const CALUNAH_CONFIG = {
       role:     'Executive Vice President',
       icon:     'fa-shield-halved',
       bio:      'Supporting organizational leadership, coordinating chapter development, and ensuring CALUNAH\'s vision is executed across all regions.',
-      photo:    'images/team/vp.avif',
+      photo:    'images/team/2027/vice-president.webp',
       email:    'vp@calunah.org',
       initials: 'EO'
     },
@@ -71,7 +71,7 @@ const CALUNAH_CONFIG = {
       role:     'Assistant Secretary',
       icon:     'fa-file-lines',
       bio:      'Assisting in the management of organizational records, meeting minutes, and administrative communications.',
-      photo:    'images/team/asst-secretary.avif',
+      photo:    'images/team/2027/asst-secretary.webp',
       email:    'asst.secretary@calunah.org',
       initials: 'VB'
     },
@@ -98,7 +98,7 @@ const CALUNAH_CONFIG = {
       role:     'Communications Director',
       icon:     'fa-bullhorn',
       bio:      'Amplifying CALUNAH\'s voice through digital media, newsletters, and strategic communications campaigns across the diaspora.',
-      photo:    'images/team/communications-director.avif',
+      photo:    'images/team/2027/communications.webp',
       email:    'comms@calunah.org',
       initials: 'MB'
     },
@@ -107,36 +107,27 @@ const CALUNAH_CONFIG = {
       role:     'Membership Director',
       icon:     'fa-users',
       bio:      'Growing and strengthening our member community through engagement, recruitment, and retention strategies across all chapters.',
-      photo:    'images/team/membership-director.avif',
+      photo:    'images/team/2027/membership.webp',
       email:    'membership@calunah.org',
       initials: 'IC'
+    },
+    {
+      name:     'Marthejerry Leveille',
+      role:     'Fundraising Director',
+      icon:     'fa-hand-holding-heart',
+      bio:      'Leading fundraising campaigns and donor outreach that support scholarships and student programs at UNAH.',
+      photo:    'images/team/2027/fundraising.webp',
+      email:    '',
+      initials: 'ML'
     },
     {
       name:     'Rock E. Boisrond',
       role:     'IT Director',
       icon:     'fa-laptop-code',
       bio:      'Leading CALUNAH\'s digital infrastructure, website development, and technology initiatives to advance the organization\'s online presence.',
-      photo:    'images/team/it-director.webp',
+      photo:    'images/team/2027/it-director.webp',
       email:    'it@calunah.org',
       initials: 'RB'
-    },
-    {
-      name:     'Lynouse D. Saint Louis',
-      role:     'Executive Editor',
-      icon:     'fa-pen-nib',
-      bio:      'Curating and editing CALUNAH\'s publications, ensuring high-quality content that reflects the organization\'s mission and values.',
-      photo:    'images/team/editor.avif',
-      email:    'editor@calunah.org',
-      initials: 'LS'
-    },
-    {
-      name:     'Gueus Robert',
-      role:     'Newsletter Editor-in-Chief',
-      icon:     'fa-newspaper',
-      bio:      'Producing CALUNAH\'s quarterly newsletter, connecting alumni worldwide with news, events, and inspiring stories from the community.',
-      photo:    'images/team/newsletter-editor.avif',
-      email:    'newsletter@calunah.org',
-      initials: 'GR'
     },
     {
       name:     'Judith Jean-Baptiste',
@@ -146,6 +137,15 @@ const CALUNAH_CONFIG = {
       photo:    'images/team/chaplain.avif',
       email:    'chaplain@calunah.org',
       initials: 'JJ'
+    },
+    {
+      name:     'Mackensdy Dorméus',
+      role:     'Executive Board Member',
+      icon:     'fa-user-tie',
+      bio:      'Serving on the Executive Board while leading the New York Chapter as its President.',
+      photo:    'images/team/2027/board-member.webp',
+      email:    'newyork@calunah.org',
+      initials: 'MD'
     },
     {
       name:     'Becel Dubreuze Jr.',
@@ -164,6 +164,24 @@ const CALUNAH_CONFIG = {
       photo:    'images/team/advisor-huguette.avif',
       email:    'advisors@calunah.org',
       initials: 'HP'
+    },
+    {
+      name:     'Assel Jean-Pierre Sr.',
+      role:     'IT and Media Consultant',
+      icon:     'fa-video',
+      bio:      'Advising CALUNAH on information technology and media, from digital tools to the way our story is shared.',
+      photo:    'images/team/2027/it-media.webp',
+      email:    '',
+      initials: 'AJ'
+    },
+    {
+      name:     'Gueus Robert',
+      role:     'E-Newsletter Consultant',
+      icon:     'fa-newspaper',
+      bio:      'Lending editorial counsel to CALUNAH\'s e-newsletter, sharing news, events and stories with alumni worldwide.',
+      photo:    'images/team/newsletter-editor.avif',
+      email:    'newsletter@calunah.org',
+      initials: 'GR'
     }
   ],
 
@@ -829,30 +847,70 @@ function buildCommittee() {
   const grid = qs('#committee-grid');
   if (!grid) return;
 
-  grid.innerHTML = CALUNAH_CONFIG.committee.map((m, i) => `
-    <div class="committee-card" data-aos="fade-up" data-aos-delay="${(i % 4) * 80}">
-      <div class="committee-photo-wrap${m.photo ? ' person-lb-trigger' : ''}"
-           ${m.photo ? `data-lb-src="${m.photo}" data-lb-cap="${m.name} · ${m.role}" title="Click to enlarge photo"` : ''}>
-        <div class="committee-photo">
-          ${m.photo
-            ? `<img src="${m.photo}" alt="${m.name}" loading="lazy"
-                    onerror="this.parentElement.classList.add('photo-fallback');this.remove();">`
-            : `<span class="committee-initials">${m.initials}</span>`
-          }
-        </div>
-        <div class="committee-role-badge" title="${m.role}">
-          <i class="fas ${m.icon || 'fa-user'}"></i>
-        </div>
-        ${m.photo ? `<div class="person-zoom-hint"><i class="fas fa-search-plus"></i></div>` : ''}
+  // Tiers come from the role title, so members added in the admin panel sort themselves.
+  const tierOf = role =>
+      /^chair/i.test(role)                                ? 'chair'
+    : /advisor|consultant/i.test(role)                    ? 'advisors'
+    : /president|secretary|treasurer|finance/i.test(role) ? 'officers'
+    : 'directors';
+  const members = CALUNAH_CONFIG.committee || [];
+  const inTier  = tier => members.filter(m => tierOf(m.role || '') === tier);
+
+  const portrait = (m, cls, extra = '') => `
+    <div class="${cls}${m.photo ? ' person-lb-trigger' : ''}"
+         ${m.photo ? `data-lb-src="${m.photo}" data-lb-cap="${m.name} · ${m.role}"` : ''}>
+      <img src="${m.photo || 'images/logo.png'}" alt="${m.name}" loading="lazy">
+      ${extra}
+    </div>`;
+
+  const contact = m => `
+    <a class="committee-email" title="Email ${m.name}"
+       href="mailto:${m.email || 'info@calunah.org?subject=' + encodeURIComponent('For ' + m.name)}">
+      <i class="fas fa-envelope"></i> Contact
+    </a>`;
+
+  const chair = m => `
+    <article class="chair-feature" data-aos="fade-up">
+      ${portrait(m, 'chair-photo')}
+      <div class="chair-body">
+        <div class="chair-role">${m.role}</div>
+        <h3 class="chair-name">${m.name}</h3>
+        <span class="chair-rule"></span>
+        <p class="chair-bio">${m.bio}</p>
+        <p class="chair-motto" data-i18n="committee.motto">The mission continues with faith, courage and hope.</p>
+        ${contact(m)}
       </div>
-      <div class="committee-role">${m.role}</div>
-      <h3 class="committee-name">${m.name}</h3>
-      <p class="committee-bio">${m.bio}</p>
-      <a href="mailto:${m.email}" class="committee-email" title="Email ${m.name}">
-        <i class="fas fa-envelope"></i> Contact
-      </a>
-    </div>
-  `).join('');
+    </article>`;
+
+  const card = (m, i) => `
+    <article class="board-card" data-aos="fade-up" data-aos-delay="${(i % 4) * 80}">
+      ${portrait(m, 'board-photo', `<p class="board-bio">${m.bio}</p>`)}
+      <div class="board-role">${m.role}</div>
+      <h3 class="board-name">${m.name}</h3>
+      ${contact(m)}
+    </article>`;
+
+  // Balanced, centred rows: 5 or 6 people sit three per row, never a lonely left-aligned one.
+  const row = (list, extra = '') => list.length ? `
+    <div class="board-row ${extra}" style="--per-row:${list.length <= 4 ? list.length : Math.min(4, Math.ceil(list.length / 2))}">
+      ${list.map(card).join('')}
+    </div>` : '';
+
+  const tier = (key, label, rows) => rows ? `
+    <div class="board-tier">
+      <h4 class="board-tier-title"><span data-i18n="committee.tier.${key}">${label}</span></h4>
+      ${rows}
+    </div>` : '';
+
+  const officers = inTier('officers');
+  const isLead   = m => /president/i.test(m.role);
+
+  grid.innerHTML =
+      inTier('chair').map(chair).join('')
+    + tier('officers',  'Executive Officers',
+           row(officers.filter(isLead), 'board-row--lead') + row(officers.filter(m => !isLead(m))))
+    + tier('directors', 'Directors and Board Members', row(inTier('directors')))
+    + tier('advisors',  'Advisors and Consultants',    row(inTier('advisors'), 'board-row--compact'));
 }
 
 
@@ -3075,6 +3133,10 @@ const CALUNAH_LANG = {
     'committee.sub':        'Dedicated leaders serving our alumni community with integrity and vision',
     'committee.note':       'Committee members are elected by the CALUNAH membership for 2-year terms.',
     'committee.contact':    'Contact',
+    'committee.motto': 'The mission continues with faith, courage and hope.',
+    'committee.tier.officers': 'Executive Officers',
+    'committee.tier.directors': 'Directors and Board Members',
+    'committee.tier.advisors': 'Advisors and Consultants',
     /*, Chapters, */
     'chapters.badge':       'Around the World',
     'chapters.title':       'Chapter Presidents',
@@ -3433,6 +3495,10 @@ const CALUNAH_LANG = {
     'committee.sub':        'Des leaders dévoués servant notre communauté d\'anciens élèves avec intégrité et vision',
     'committee.note':       'Les membres du comité sont élus par les membres de CALUNAH pour des mandats de 2 ans.',
     'committee.contact':    'Contacter',
+    'committee.motto': 'La mission se poursuit, avec foi, courage et espérance.',
+    'committee.tier.officers': 'Bureau exécutif',
+    'committee.tier.directors': 'Directeurs et membres du comité',
+    'committee.tier.advisors': 'Conseillers et consultants',
     /*, Chapters, */
     'chapters.badge':       'À travers le monde',
     'chapters.title':       'Présidents de chapitre',
@@ -3791,6 +3857,10 @@ const CALUNAH_LANG = {
     'committee.sub':        'Lidè dedye k ap sèvi kominote alumni nou an ak entegrite ak vizyon',
     'committee.note':       'Manm komite yo eli pa manm CALUNAH yo pou manda de an.',
     'committee.contact':    'Kontakte',
+    'committee.motto': 'Misyon an ap kontinye ak lafwa, kouraj ak espwa.',
+    'committee.tier.officers': 'Biwo egzekitif',
+    'committee.tier.directors': 'Direktè ak manm komite',
+    'committee.tier.advisors': 'Konseye ak konsiltan',
     /*, Chapters, */
     'chapters.badge':       'Toupatou nan mond lan',
     'chapters.title':       'Prezidan chapit',
@@ -4238,11 +4308,13 @@ async function loadCMSContent() {
     testimonials: 'data/testimonials.json',
     partners:     'data/partners.json'
   };
+  const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
   await Promise.all(Object.entries(files).map(async ([key, path]) => {
     try {
       /* Try GitHub raw first — admin saves appear without redeploy */
       let r;
       try {
+        if (isLocal) throw new Error('local');
         r = await fetch(GITHUB_RAW + path + '?t=' + Date.now(), { cache: 'no-cache' });
         if (!r.ok) throw new Error('gh');
       } catch {
