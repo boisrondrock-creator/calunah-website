@@ -2003,7 +2003,7 @@ body:has(.navbar.scrolled) .memorial-bar{background:#04110a}
 :is(.ny-section,.history-section,.committee-section,.donors-section,.events-section,.videos-section,.membership-section,.contact-section)>.container{position:relative}
 /* New Year: warm gold light over a CALUNAH celebration */
 .ny-section{background:radial-gradient(ellipse at 4% 48%,rgba(232,197,71,.16),transparent 30%),radial-gradient(ellipse at 96% 70%,rgba(232,197,71,.16),transparent 30%),linear-gradient(180deg,var(--emerald) 0,var(--emerald) var(--band),var(--emerald-mid) calc(var(--band) + 620px),var(--emerald-deep) 100%)}
-.ny-section::before{background-image:var(--veil),url('../images/bg/ny.webp')}
+.ny-section::before{background-image:var(--veil),url('../images/bg/ny-family.webp');transform-origin:50% 0}
 .history-section::before{background-image:var(--veil),url('../images/bg/history.webp')}
 .committee-section::before{background-image:var(--veil),url('../images/bg/committee.webp')}
 .donors-section::before{background-image:var(--veil),url('../images/bg/donors.webp')}
@@ -2017,7 +2017,7 @@ body:has(.navbar.scrolled) .memorial-bar{background:#04110a}
 @keyframes bandDrift{from{transform:scale(1)}to{transform:scale(1.07)}}
 @media (max-width:600px){
   :is(.ny-section,.history-section,.committee-section,.donors-section,.events-section,.videos-section,.membership-section,.contact-section){--band:300px;padding-top:calc(var(--band) - 96px)}
-  .ny-section::before{background-image:var(--veil),url('../images/bg/ny-m.webp')}
+  .ny-section::before{background-image:var(--veil),url('../images/bg/ny-family-m.webp')}
   .donors-section::before{background-image:var(--veil),url('../images/bg/donors-m.webp')}
   .events-section::before{background-image:var(--veil),url('../images/bg/events-m.webp')}
   .videos-section::before{background-image:var(--veil),url('../images/bg/videos-m.webp')}
