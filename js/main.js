@@ -3084,11 +3084,11 @@ function initCookieBanner() {
   banner.innerHTML = `
     <div class="cookie-content">
       <i class="fas fa-cookie-bite"></i>
-      <p>We use cookies to improve your experience on our site. By continuing to browse, you agree to our
-         <a href="#" class="cookie-link">Privacy Policy</a>.</p>
+      <p><span data-i18n="cookie.text">We use cookies to improve your experience on our site. By continuing to browse, you agree to our</span>
+         <a href="/privacy" class="cookie-link" data-i18n="footer.links.privacy">Privacy Policy</a>.</p>
       <div class="cookie-btns">
-        <button class="cookie-accept btn-primary">Accept</button>
-        <button class="cookie-decline btn-outline">Decline</button>
+        <button class="cookie-accept btn-primary" data-i18n="cookie.accept">Accept</button>
+        <button class="cookie-decline btn-outline" data-i18n="cookie.decline">Decline</button>
       </div>
     </div>
   `;
@@ -3223,7 +3223,7 @@ const CALUNAH_LANG = {
     'newyear.chair.title':    'New Year’s Message 2027',
     'newyear.chair.from':     'from the Chairwoman',
     'newyear.chair.role':     'Chair, Board of Directors',
-    'newyear.chair.p1':       'As 2027 arrives across time zones around the globe, the fading year quietly slips into history … In retrospect, 2026 has been a year of achievement and disappointments, of serious challenges met with steadfast determination to overcome adversity and build toward greater things. I pause with gratitude for the journey we have shared and for the many individuals whose dedication and kindness have enriched the CALUNAH family.',
+    'newyear.chair.p1':       'As 2027 arrives across time zones around the globe, the fading year quietly slips into history … In retrospect, 2026 has been a year of achievements and disappointments, of serious challenges met with steadfast determination to overcome adversity and build toward greater things. I pause with gratitude for the journey we have shared and for the many individuals whose dedication and kindness have enriched the CALUNAH family.',
     'newyear.chair.p2':       'On a personal note, 2026 will remain a year of profound sorrow following the passing of my visionary husband who, alongside me, brought CALUNAH into existence. His absence has left a void beyond words. Yet I take comfort in knowing that the ideals we cherished live on through the dedication of those who advance this cause.',
     'newyear.chair.p3':       'For 33 years, and throughout this closing year, we at CALUNAH have upheld our mission of education and service through the devotion of our leaders and the generosity of our members, alumni, and supporters. That support has provided scholarships and other forms of financial assistance to help students pursue their aspirations. These achievements reflect a united front in action.',
     'newyear.chair.p4':       'My sincere appreciation goes to the Executive Committee, our chapter directors, and everyone else whose commitment keeps our mission going. Every effort, whether visible or behind the scenes, contributes to our collective successes.',
@@ -3490,6 +3490,9 @@ const CALUNAH_LANG = {
     'footer.links.funders':       'For Funders',
     'footer.links.annual':        'Annual Report',
     'footer.links.privacy':       'Privacy Policy',
+    'cookie.text':            'We use cookies to improve your experience on our site. By continuing to browse, you agree to our',
+    'cookie.accept':          'Accept',
+    'cookie.decline':         'Decline',
     /*, Educational goals, */
     'donate.edu.goal1':  'Intensify the recruitment process and keep a more up-to-date database.',
     'donate.edu.goal2':  'Restructure CALUNAH at the administrative level to better serve our entire constituency worldwide.',
@@ -3897,6 +3900,9 @@ const CALUNAH_LANG = {
     'footer.links.funders':       'Pour les Bailleurs',
     'footer.links.annual':        'Rapport Annuel',
     'footer.links.privacy':       'Politique de Confidentialité',
+    'cookie.text':            'Nous utilisons des cookies pour améliorer votre expérience sur notre site. En poursuivant votre navigation, vous acceptez notre',
+    'cookie.accept':          'Accepter',
+    'cookie.decline':         'Refuser',
     /*, Educational goals, */
     'donate.edu.goal1':  'Intensifier le processus de recrutement et maintenir une base de données plus à jour.',
     'donate.edu.goal2':  'Restructurer CALUNAH au niveau administratif pour un meilleur service à tous nos membres dans le monde.',
@@ -4304,6 +4310,9 @@ const CALUNAH_LANG = {
     'footer.links.funders':       'Pou Bayi Fon',
     'footer.links.annual':        'Rapò Anyèl',
     'footer.links.privacy':       'Politik Konfidansyalite',
+    'cookie.text':            'Nou sèvi ak cookie pou amelyore eksperyans ou sou sit nou an. Lè w kontinye navige, ou dakò ak',
+    'cookie.accept':          'Aksepte',
+    'cookie.decline':         'Refize',
     /*, Educational goals, */
     'donate.edu.goal1':  'Entansifye pwosesis rekritman an epi kenbe yon baz done ki pi ajou.',
     'donate.edu.goal2':  'Restriktire CALUNAH nan nivo administratif li pou yon pi bon sèvis pou tout manm nou yo nan mond lan.',

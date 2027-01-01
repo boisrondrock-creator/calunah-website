@@ -1498,8 +1498,8 @@ a.partner-card:hover .partner-name{color:var(--green)}
 .live-ig-fallback i{font-size:3rem;color:#e1306c}
 
 /* Cookie consent banner */
-.cookie-banner{position:fixed;bottom:-100px;left:0;right:0;z-index:99999;padding:1rem 1.5rem;background:rgba(5,18,8,.97);border-top:1px solid rgba(201,162,39,.3);backdrop-filter:blur(16px);transition:bottom .4s ease;box-shadow:0 -4px 24px rgba(0,0,0,.4)}
-.cookie-banner.visible{bottom:0}
+.cookie-banner{position:fixed;bottom:0;left:0;right:0;transform:translateY(105%);visibility:hidden;z-index:99999;padding:1rem 1.5rem;background:rgba(5,18,8,.97);border-top:1px solid rgba(201,162,39,.3);backdrop-filter:blur(16px);transition:transform .4s ease,visibility 0s .4s;box-shadow:0 -4px 24px rgba(0,0,0,.4)}
+.cookie-banner.visible{transform:none;visibility:visible;transition:transform .4s ease}
 .cookie-content{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 .cookie-content>i{font-size:1.5rem;color:var(--gold);flex-shrink:0}
 .cookie-content p{flex:1;font-size:.83rem;color:rgba(255,255,255,.75);margin:0}
@@ -1509,6 +1509,15 @@ a.partner-card:hover .partner-name{color:var(--green)}
 .cookie-accept:hover{background:var(--gold-light)}
 .cookie-decline{padding:.45rem 1.1rem;border-radius:50px;background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);font-size:.8rem;cursor:pointer;transition:all .25s}
 .cookie-decline:hover{border-color:rgba(255,255,255,.4);color:rgba(255,255,255,.85)}
+/* Phones: text across the full width, the two buttons side by side under it */
+@media (max-width:600px){
+  .cookie-banner{padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom,0px))}
+  .cookie-content{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.65rem .7rem}
+  .cookie-content>i{margin-top:.15rem;font-size:1.15rem}
+  .cookie-content p{font-size:.76rem;line-height:1.5}
+  .cookie-btns{grid-column:1/-1}
+  .cookie-btns button{flex:1;padding:.55rem 1rem}
+}
 
 /* Form error message */
 .form-error{background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.4);color:#fca5a5;border-radius:8px;padding:.65rem 1rem;font-size:.82rem;margin-top:.75rem;display:none}
