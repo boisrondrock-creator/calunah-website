@@ -2085,3 +2085,43 @@ body:has(.navbar.scrolled) .memorial-bar{background:#04110a}
 .recurring-note,.video-sub-banner .vsb-text p{color:rgba(255,255,255,.93)}
 /* No upcoming events listed: close the empty space above Past Events */
 .events-grid:not(:has(*))+.past-events{margin-top:0}
+
+/* FOOTER (2027): sign up across the top, even link columns, nonprofit details across the bottom */
+.footer-top{padding:56px 0 36px}
+.footer-signup{display:flex;align-items:center;justify-content:space-between;gap:1.25rem 2.5rem;padding:1.6rem 2rem;margin-bottom:3rem;border:1px solid rgba(232,197,71,.34);border-radius:var(--radius-lg);background:rgba(255,255,255,.08)}
+.footer-signup h4{font-family:var(--font-head);font-size:1.5rem;font-weight:700;color:var(--white);margin-bottom:.2rem}
+.footer-signup p{margin:0;font-size:.92rem;color:rgba(255,255,255,.88)}
+.footer-signup-form{flex:0 1 440px;min-width:0}
+.footer-signup .newsletter-form{border-color:rgba(255,255,255,.3)}
+.footer-signup .newsletter-form input{min-width:0}
+.footer-signup .newsletter-form input::placeholder{color:rgba(255,255,255,.65)}
+.footer-signup .newsletter-form .nl-success{flex:1;justify-content:center;margin:0;border:0;background:transparent}
+.footer-grid{grid-template-columns:1.5fr repeat(4,minmax(0,1fr));gap:2rem}
+.footer-logo{width:96px;height:96px;margin-bottom:1rem}
+.footer-est{margin-bottom:1.25rem}
+.footer-col ul{gap:.55rem}
+.footer-col li{line-height:1.45}
+.footer-col ul a{font-size:.88rem;position:relative}
+.footer-col ul a::before{position:absolute;left:-.75rem}
+.footer-col ul a i{font-size:.72rem;width:1rem;color:#ffdf70}
+.footer-501c3{flex-wrap:wrap;align-items:center;gap:1rem 1.25rem;margin:2.75rem 0 0;padding:1.1rem 1.5rem}
+.footer-501c3>div{flex:1 1 260px}
+.footer-501c3 strong{font-size:.92rem}
+.footer-501c3 small{font-size:.8rem}
+.footer-501c3 .btn{flex-shrink:0}
+.footer-bottom{padding:1.25rem 0}
+.footer-note{margin-top:0}
+.footer-note i{color:var(--gold)}
+@media (max-width:1100px){
+  .footer-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .footer-brand{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center}
+}
+@media (max-width:760px){
+  .footer-top{padding:40px 0 28px}
+  .footer-signup{flex-direction:column;align-items:stretch;text-align:center;padding:1.4rem 1.15rem;margin-bottom:2.25rem}
+  .footer-signup-form{flex:none}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1rem}
+  .footer-501c3{flex-direction:column;text-align:center;margin-top:2.25rem}
+  .footer-501c3>div{flex:none}
+  .footer-bottom{padding-bottom:5.5rem} /* keeps the back to top button off the text */
+}

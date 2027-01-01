@@ -62,7 +62,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-  <link rel="stylesheet" href="css/style.css?v=2026123110">
+  <link rel="stylesheet" href="css/style.css?v=2026123111">
 </head>
 <body>
 
@@ -1573,83 +1573,94 @@
 <footer class="footer">
   <div class="footer-top">
     <div class="container">
+      <div class="footer-signup">
+        <div class="footer-signup-text">
+          <h4 data-i18n="footer.updated">Stay Updated</h4>
+          <p data-i18n="footer.nl.sub">Subscribe for news, events &amp; alumni spotlights.</p>
+        </div>
+        <div class="footer-signup-form">
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" name="email" placeholder="Your email address" data-i18n-placeholder="nl.email" required>
+            <button type="submit" aria-label="Subscribe"><i class="fas fa-paper-plane"></i></button>
+          </form>
+          <div class="nl-success" id="nl-success"><i class="fas fa-check"></i> <span data-i18n="footer.nl.success">You're subscribed!</span></div>
+        </div>
+      </div>
+
       <div class="footer-grid">
         <div class="footer-brand">
           <img src="images/logo.png" alt="CALUNAH Logo" class="footer-logo">
           <p class="footer-desc">Club des Alumni de l'Université Adventiste d'Haïti</p>
-          <p class="footer-est"><em>Founded in 1993, Excellence · Unity · Legacy</em></p>
-          <div class="footer-501c3">
-            <i class="fas fa-certificate"></i>
-            <div>
-              <strong>501(c)(3) Nonprofit Organization</strong>
-              <small>EIN: 71-1006724 &nbsp;·&nbsp; IRS Tax-Exempt &nbsp;·&nbsp; Donations are tax-deductible</small>
-            </div>
-          </div>
+          <p class="footer-est"><em data-i18n="footer.motto">Founded in 1993, Excellence · Unity · Legacy</em></p>
           <div class="footer-socials">
-            <a href="https://www.facebook.com/CALUNAH"  target="_blank"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://www.instagram.com/CALUNAH" target="_blank"><i class="fab fa-instagram"></i></a>
-            <a href="https://www.x.com/CALUNAH"         target="_blank"><i class="fab fa-x-twitter"></i></a>
-            <a href="https://www.youtube.com/channel/UCGtzefrtPJdErdghKKA2E8g"  target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.facebook.com/CALUNAH"  target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/CALUNAH" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.x.com/CALUNAH"         target="_blank" rel="noopener" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://www.youtube.com/channel/UCGtzefrtPJdErdghKKA2E8g"  target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
           </div>
         </div>
 
         <div class="footer-col">
           <h4 data-i18n="footer.about">About CALUNAH</h4>
           <ul>
-            <li><a href="#about" data-i18n="footer.about.mission">Mission &amp; Values</a></li>
-            <li><a href="#history" data-i18n="footer.about.history">Our History</a></li>
-            <li><a href="#committee" data-i18n="footer.about.committee">Executive Committee</a></li>
-            <li><a href="#chapters" data-i18n="footer.about.chapters">Chapter Presidents</a></li>
-            <li><a href="#donors" data-i18n="footer.about.donors">Donors &amp; Partners</a></li>
-            <li><a href="#our-work" data-i18n="footer.about.work">Our Work</a></li>
+            <li><a href="#about"><span data-i18n="footer.about.mission">Mission &amp; Values</span></a></li>
+            <li><a href="#history"><span data-i18n="footer.about.history">Our History</span></a></li>
+            <li><a href="#committee"><span data-i18n="footer.about.committee">Executive Committee</span></a></li>
+            <li><a href="#chapters"><span data-i18n="footer.about.chapters">Chapter Presidents</span></a></li>
+            <li><a href="#donors"><span data-i18n="footer.about.donors">Donors &amp; Partners</span></a></li>
+            <li><a href="#our-work"><span data-i18n="footer.about.work">Our Work</span></a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4 data-i18n="footer.involved">Get Involved</h4>
           <ul>
-            <li><a href="#membership" data-i18n="footer.involved.member">Become a Member</a></li>
-            <li><a href="#donate" data-i18n="footer.involved.donate">Donate</a></li>
-            <li><a href="#membership" data-i18n="footer.involved.scholarships">Scholarships</a></li>
-            <li><a href="#contact" data-i18n="footer.involved.volunteer">Volunteer</a></li>
-            <li><a href="#contact" data-i18n="footer.involved.mentor">Mentor a Student</a></li>
-            <li><a href="#contact" data-i18n="footer.involved.chapter">Start a Chapter</a></li>
-            <li><a href="#contact" data-i18n="footer.involved.event">Submit an Event</a></li>
-          </ul>
-          <h4 style="margin-top:1.2rem" data-i18n="footer.transparency">Transparency</h4>
-          <ul>
-            <li><a href="transparency.html"><i class="fas fa-file-alt" style="font-size:.7rem;margin-right:.3rem"></i><span data-i18n="footer.transparency.funders">For Funders &amp; Grantors</span></a></li>
-            <li><a href="annual-report.html"><i class="fas fa-chart-bar" style="font-size:.7rem;margin-right:.3rem"></i><span data-i18n="footer.transparency.annual">Annual Report</span></a></li>
-            <li><a href="/privacy"><i class="fas fa-lock" style="font-size:.7rem;margin-right:.3rem"></i><span data-i18n="footer.transparency.privacy">Privacy Policy</span></a></li>
-            <li><a href="/terms"><i class="fas fa-file-lines" style="font-size:.7rem;margin-right:.3rem"></i>Terms of Service</a></li>
+            <li><a href="#membership"><span data-i18n="footer.involved.member">Become a Member</span></a></li>
+            <li><a href="#donate"><span data-i18n="footer.involved.donate">Donate</span></a></li>
+            <li><a href="#membership"><span data-i18n="footer.involved.scholarships">Scholarships</span></a></li>
+            <li><a href="#contact"><span data-i18n="footer.involved.volunteer">Volunteer</span></a></li>
+            <li><a href="#contact"><span data-i18n="footer.involved.mentor">Mentor a Student</span></a></li>
+            <li><a href="#contact"><span data-i18n="footer.involved.chapter">Start a Chapter</span></a></li>
+            <li><a href="#contact"><span data-i18n="footer.involved.event">Submit an Event</span></a></li>
           </ul>
         </div>
 
-        <div class="footer-col footer-newsletter">
-          <h4 data-i18n="footer.updated">Stay Updated</h4>
-          <p data-i18n="footer.nl.sub">Subscribe for news, events &amp; alumni spotlights.</p>
-          <form class="newsletter-form" id="newsletter-form">
-            <input type="email" name="email" placeholder="Your email address" required>
-            <button type="submit"><i class="fas fa-paper-plane"></i></button>
-          </form>
-          <div class="nl-success" id="nl-success"><i class="fas fa-check"></i> <span data-i18n="footer.nl.success">You're subscribed!</span></div>
-          <div class="footer-links-extra">
-            <a href="#events">Events</a> · <a href="#gallery">Gallery</a> · <a href="#videos">Videos</a> · <a href="#enewsletter">Newsletter</a>
-          </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.explore">Explore</h4>
+          <ul>
+            <li><a href="#events"><span data-i18n="nav.events">Events</span></a></li>
+            <li><a href="#gallery"><span data-i18n="nav.gallery">Gallery</span></a></li>
+            <li><a href="#videos"><span data-i18n="nav.videos">Videos</span></a></li>
+            <li><a href="#enewsletter"><span data-i18n="nav.newsletter">Newsletter</span></a></li>
+            <li><a href="#contact"><span data-i18n="nav.contact">Contact</span></a></li>
+          </ul>
         </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.transparency">Transparency</h4>
+          <ul>
+            <li><a href="transparency.html"><i class="fas fa-file-alt"></i><span data-i18n="footer.transparency.funders">For Funders &amp; Grantors</span></a></li>
+            <li><a href="annual-report.html"><i class="fas fa-chart-bar"></i><span data-i18n="footer.transparency.annual">Annual Report</span></a></li>
+            <li><a href="/privacy"><i class="fas fa-lock"></i><span data-i18n="footer.transparency.privacy">Privacy Policy</span></a></li>
+            <li><a href="/terms"><i class="fas fa-file-lines"></i><span data-i18n="footer.transparency.terms">Terms of Service</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-501c3">
+        <i class="fas fa-certificate"></i>
+        <div>
+          <strong data-i18n="footer.nonprofit">501(c)(3) Nonprofit Organization</strong>
+          <small>EIN: 71-1006724 &nbsp;·&nbsp; <span data-i18n="footer.exempt">IRS Tax-Exempt</span> &nbsp;·&nbsp; <span data-i18n="footer.deductible">Donations are tax-deductible</span></small>
+        </div>
+        <a href="#donate" class="btn btn-gold" data-i18n="footer.involved.donate">Donate</a>
       </div>
     </div>
   </div>
   <div class="footer-bottom">
     <div class="container">
-      <p>&copy; <span class="current-year">2025</span> CALUNAH, Club des Alumni de l'Université Adventiste d'Haïti. All rights reserved.</p>
-      <p class="footer-note">
-        <a href="transparency.html" data-i18n="footer.links.funders">For Funders</a> &nbsp;·&nbsp;
-        <a href="annual-report.html" data-i18n="footer.links.annual">Annual Report</a> &nbsp;·&nbsp;
-        <a href="/privacy" data-i18n="footer.links.privacy">Privacy Policy</a> &nbsp;·&nbsp;
-        <a href="/terms">Terms of Service</a> &nbsp;·&nbsp;
-        Designed with <i class="fas fa-heart" style="color:var(--gold)"></i> for our UNAH family
-      </p>
+      <p>&copy; <span class="current-year">2025</span> CALUNAH, Club des Alumni de l'Université Adventiste d'Haïti. <span data-i18n="footer.rights">All rights reserved.</span></p>
+      <p class="footer-note" data-i18n="footer.made">Designed with <i class="fas fa-heart"></i> for our UNAH family</p>
     </div>
   </div>
 </footer>
@@ -1661,7 +1672,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="js/years.js?v=1"></script>
 <script src="js/flipbook.js?v=20261231"></script>
-<script src="js/main.js?v=2026123110"></script>
+<script src="js/main.js?v=2026123111"></script>
 <!-- Donorbox widget — powers the "Donate Online" card -->
 <script src="https://donorbox.org/widget.js" paypalExpress="false"></script>
 
