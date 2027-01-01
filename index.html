@@ -62,7 +62,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-  <link rel="stylesheet" href="css/style.css?v=2026123104">
+  <link rel="stylesheet" href="css/style.css?v=2026123105">
 </head>
 <body>
 
@@ -94,7 +94,10 @@
       <video id="ny-modal-video" playsinline preload="none" poster="images/keepsake-2027-poster.webp"></video>
       <button type="button" class="ny-cta" id="ny-modal-watch"><i class="fas fa-volume-high"></i><span data-i18n="newyear.watch">Watch with Sound</span></button>
     </div>
-    <button type="button" class="ny-continue" id="ny-continue" data-i18n="newyear.continue">Continue to the Website</button>
+    <div class="ny-actions">
+      <button type="button" class="ny-read" id="ny-read" data-i18n="newyear.read">Read the New Year Messages</button>
+      <button type="button" class="ny-continue" id="ny-continue" data-i18n="newyear.continue">Continue to the Website</button>
+    </div>
   </div>
 </div>
 
@@ -231,6 +234,67 @@
         <source src="images/keepsake-2027.mp4" type="video/mp4">
       </video>
       <button type="button" class="ny-cta" id="ny-play"><i class="fas fa-play"></i><span data-i18n="newyear.watch">Watch with Sound</span></button>
+    </div>
+    <div class="ny-letters" id="ny-message">
+      <article class="ny-book" aria-labelledby="ny-chair-title" data-aos="fade-up">
+        <div class="ny-page ny-page-left">
+          <i class="ny-c ny-c1"></i><i class="ny-c ny-c2"></i><i class="ny-c ny-c3"></i><i class="ny-c ny-c4"></i>
+          <p class="ny-run" data-i18n="newyear.badge">New Year 2027</p>
+          <h3 class="ny-msg-title" id="ny-chair-title" data-i18n="newyear.chair.title">New Year’s Message 2027</h3>
+          <p class="ny-msg-from" data-i18n="newyear.chair.from">from the Chairwoman</p>
+          <figure class="ny-portrait"><img src="images/team/2027/chairwoman.webp" alt="Lynouse Dubreuze-Saint Louis" width="1000" height="1250" loading="lazy"></figure>
+          <p class="ny-drop" data-i18n="newyear.chair.p1">As 2027 arrives across time zones around the globe, the fading year quietly slips into history … In retrospect, 2026 has been a year of achievement and disappointments, of serious challenges met with steadfast determination to overcome adversity and build toward greater things. I pause with gratitude for the journey we have shared and for the many individuals whose dedication and kindness have enriched the CALUNAH family.</p>
+          <p data-i18n="newyear.chair.p2">On a personal note, 2026 will remain a year of profound sorrow following the passing of my visionary husband who, alongside me, brought CALUNAH into existence. His absence has left a void beyond words. Yet I take comfort in knowing that the ideals we cherished live on through the dedication of those who advance this cause.</p>
+          <span class="ny-folio" aria-hidden="true">CALUNAH • 01</span>
+        </div>
+        <div class="ny-page ny-page-right">
+          <i class="ny-c ny-c1"></i><i class="ny-c ny-c2"></i><i class="ny-c ny-c3"></i><i class="ny-c ny-c4"></i>
+          <p data-i18n="newyear.chair.p3">For 33 years, and throughout this closing year, we at CALUNAH have upheld our mission of education and service through the devotion of our leaders and the generosity of our members, alumni, and supporters. That support has provided scholarships and other forms of financial assistance to help students pursue their aspirations. These achievements reflect a united front in action.</p>
+          <p data-i18n="newyear.chair.p4">My sincere appreciation goes to the Executive Committee, our chapter directors, and everyone else whose commitment keeps our mission going. Every effort, whether visible or behind the scenes, contributes to our collective successes.</p>
+          <p data-i18n="newyear.chair.p5">As we enter 2027, may we deepen our sense of fellowship and shared purpose while continuing to cultivate a spirit of mutual respect and generosity. May our enduring devotion to our alma mater motivate us to serve beyond its walls, <em>sans frontières</em>.</p>
+          <p data-i18n="newyear.chair.p6">Above all, may God grant us the discernment to continue making a meaningful difference. Together.</p>
+          <p data-i18n="newyear.chair.p7">With heartfelt wishes for a blessed and fulfilling New Year! <em>Bonne année!</em></p>
+          <div class="ny-sign">
+            <img class="ny-seal" src="images/logo.png" alt="" width="72" height="72" loading="lazy">
+            <p class="ny-sign-name">Lynouse Dubreuze-Saint Louis</p>
+            <p class="ny-sign-role" data-i18n="newyear.chair.role">Chair, Board of Directors</p>
+            <p class="ny-sign-role">CALUNAH</p>
+          </div>
+          <p class="ny-note" data-i18n="newyear.msg.note"></p>
+          <span class="ny-folio" aria-hidden="true">CALUNAH • 02</span>
+        </div>
+      </article>
+      <article class="ny-book ny-book-pres" aria-labelledby="ny-pres-title" data-aos="fade-up">
+        <div class="ny-page ny-page-left">
+          <i class="ny-c ny-c1"></i><i class="ny-c ny-c2"></i><i class="ny-c ny-c3"></i><i class="ny-c ny-c4"></i>
+          <p class="ny-run" data-i18n="newyear.badge">New Year 2027</p>
+          <h3 class="ny-msg-title" id="ny-pres-title" data-i18n="newyear.pres.title">A New Year Message</h3>
+          <p class="ny-msg-from" data-i18n="newyear.pres.from">from the Executive President</p>
+          <figure class="ny-portrait"><img src="images/team/2027/president.webp" alt="Annie Nadine Benoit" width="800" height="1000" loading="lazy"></figure>
+          <p class="ny-drop" data-i18n="newyear.pres.p1">As we welcome the New Year, I extend my warmest wishes for a Happy, Healthy, and Blessed New Year to every member, friend, and supporter of CALUNAH!</p>
+          <p data-i18n="newyear.pres.p2">With a grateful heart, I sincerely thank everyone who has given their time, talents, prayers, and financial support to advance our projects and strengthen our commitment to education. Every contribution, whether big or small, has made a difference and helped us move our mission forward. Your dedication and generosity are deeply appreciated.</p>
+          <span class="ny-folio" aria-hidden="true">CALUNAH • 03</span>
+        </div>
+        <div class="ny-page ny-page-right">
+          <i class="ny-c ny-c1"></i><i class="ny-c ny-c2"></i><i class="ny-c ny-c3"></i><i class="ny-c ny-c4"></i>
+          <p data-i18n="newyear.pres.p3">As we look ahead to the coming year, let us renew our commitment to education, which remains at the heart of CALUNAH’s mission. Through our scholarship fund, we can invest in the dreams of young people, open doors to academic success, and make a lasting difference in the lives of students and their families. May we continue to give generously and work together to ensure that financial limitations never become a barrier to a student’s educational future.</p>
+          <p data-i18n="newyear.pres.p4">As we pursue our goals in the coming year, I pray that God will guide our plans, strengthen our unity, open new doors, and grant us success in all that we undertake.</p>
+          <blockquote class="ny-verse">
+            <p data-i18n="newyear.pres.verse">“And let us not be weary in well doing: for in due season we shall reap, if we faint not.”</p>
+            <cite data-i18n="newyear.pres.ref">Galatians 6:9 (KJV)</cite>
+          </blockquote>
+          <p data-i18n="newyear.pres.p6">Together, with God leading the way, let us continue to build, uplift, and invest in education for a brighter tomorrow.</p>
+          <p data-i18n="newyear.pres.p7">Happy New Year to the entire CALUNAH family!</p>
+          <p class="ny-valediction" data-i18n="newyear.pres.close">With gratitude and best wishes,</p>
+          <div class="ny-sign">
+            <img class="ny-seal" src="images/logo.png" alt="" width="72" height="72" loading="lazy">
+            <p class="ny-sign-name">Annie Nadine Benoit</p>
+            <p class="ny-sign-role" data-i18n="newyear.pres.role">Executive President, CALUNAH</p>
+          </div>
+          <p class="ny-note" data-i18n="newyear.msg.note"></p>
+          <span class="ny-folio" aria-hidden="true">CALUNAH • 04</span>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -1597,7 +1661,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="js/years.js?v=1"></script>
 <script src="js/flipbook.js?v=20261231"></script>
-<script src="js/main.js?v=2026123107"></script>
+<script src="js/main.js?v=2026123108"></script>
 <!-- Donorbox widget — powers the "Donate Online" card -->
 <script src="https://donorbox.org/widget.js" paypalExpress="false"></script>
 
