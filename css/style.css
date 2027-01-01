@@ -1969,3 +1969,119 @@ body:has(.navbar.scrolled) .memorial-bar{background:#04110a}
   .ny-actions{margin-top:.35rem;flex-wrap:nowrap}
   .ny-read{padding:.3rem .9rem;font-size:.74rem}
 }
+
+/* ════════════════════════════════════════
+   LIGHTER EMERALD AND REAL PHOTOGRAPHY (2027 refresh)
+   Overrides the near-black greens above. Delete this block to go back.
+════════════════════════════════════════ */
+:root{--emerald:#1c5b36;--emerald-mid:#256f45;--emerald-deep:#184f2f}
+
+/* Hero: let the campus show, keep a soft shade only behind the words */
+.hero-overlay{background:radial-gradient(ellipse 66% 54% at 50% 47%,rgba(6,28,15,.6) 0%,rgba(6,28,15,.34) 55%,transparent 80%),linear-gradient(to bottom,rgba(7,30,16,.44) 0%,rgba(13,51,24,.02) 26%,rgba(13,51,24,.06) 64%,rgba(24,79,47,.62) 89%,var(--emerald-deep) 100%)}
+.hero-slide{background-color:var(--emerald)}
+.hero-sub,.hero-desc{color:#fff}
+.hero-sub,.hero-desc,.hero-501{text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 18px rgba(0,0,0,.5)}
+.hero-501{color:#f6dc7c}
+.scroll-cue{color:rgba(255,255,255,.9)}
+
+/* Figures ribbon over the campus */
+.stats-ribbon{background:linear-gradient(105deg,rgba(23,92,53,.9),rgba(45,145,71,.72) 50%,rgba(23,92,53,.9)),url('../images/bg/campus-soft.webp') center/cover;padding:64px 0;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.stat-icon{color:#f6d865}
+.stat-lbl{color:#fff}
+.stat-num{text-shadow:0 2px 16px rgba(0,0,0,.35)}
+
+/* Every green section opens on a real photograph that melts into the emerald */
+:is(.ny-section,.history-section,.committee-section,.donors-section,.events-section,.videos-section,.membership-section,.contact-section){
+  --band:clamp(360px,38vw,640px);
+  --veil:linear-gradient(180deg,rgba(10,44,25,.34) 0%,rgba(10,44,25,0) 18%,rgba(28,91,54,.12) 52%,rgba(28,91,54,.8) 72%,rgba(28,91,54,.95) 86%,#1c5b36 100%);
+  background:linear-gradient(180deg,var(--emerald) 0,var(--emerald) var(--band),var(--emerald-mid) calc(var(--band) + 520px),var(--emerald-deep) 100%);
+  padding-top:calc(var(--band) - 150px);
+  overflow:hidden;overflow:clip;
+}
+:is(.ny-section,.history-section,.committee-section,.donors-section,.events-section,.videos-section,.membership-section,.contact-section)::before{content:'';position:absolute;left:0;right:0;top:0;height:var(--band);background-repeat:no-repeat;background-size:cover;background-position:center top;transform-origin:50% 30%;pointer-events:none}
+:is(.ny-section,.history-section,.committee-section,.donors-section,.events-section,.videos-section,.membership-section,.contact-section)::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,rgba(232,197,71,.15),#f0d260 50%,rgba(232,197,71,.15));pointer-events:none}
+:is(.ny-section,.history-section,.committee-section,.donors-section,.events-section,.videos-section,.membership-section,.contact-section)>.container{position:relative}
+/* New Year: warm gold light over a CALUNAH celebration */
+.ny-section{background:radial-gradient(ellipse at 4% 48%,rgba(232,197,71,.16),transparent 30%),radial-gradient(ellipse at 96% 70%,rgba(232,197,71,.16),transparent 30%),linear-gradient(180deg,var(--emerald) 0,var(--emerald) var(--band),var(--emerald-mid) calc(var(--band) + 620px),var(--emerald-deep) 100%)}
+.ny-section::before{background-image:var(--veil),url('../images/bg/ny.webp')}
+.history-section::before{background-image:var(--veil),url('../images/bg/history.webp')}
+.committee-section::before{background-image:var(--veil),url('../images/bg/committee.webp')}
+.donors-section::before{background-image:var(--veil),url('../images/bg/donors.webp')}
+.events-section::before{background-image:var(--veil),url('../images/bg/events.webp')}
+.videos-section::before{background-image:var(--veil),url('../images/bg/videos.webp')}
+.membership-section::before{background-image:var(--veil),url('../images/bg/membership.webp')}
+.contact-section::before{background-image:var(--veil),url('../images/bg/contact.webp')}
+@media (prefers-reduced-motion:no-preference){
+  :is(.ny-section,.history-section,.committee-section,.donors-section,.events-section,.videos-section,.membership-section,.contact-section)::before{animation:bandDrift 24s ease-in-out infinite alternate}
+}
+@keyframes bandDrift{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media (max-width:600px){
+  :is(.ny-section,.history-section,.committee-section,.donors-section,.events-section,.videos-section,.membership-section,.contact-section){--band:300px;padding-top:calc(var(--band) - 96px)}
+  .ny-section::before{background-image:var(--veil),url('../images/bg/ny-m.webp')}
+  .donors-section::before{background-image:var(--veil),url('../images/bg/donors-m.webp')}
+  .events-section::before{background-image:var(--veil),url('../images/bg/events-m.webp')}
+  .videos-section::before{background-image:var(--veil),url('../images/bg/videos-m.webp')}
+  .membership-section::before{background-image:var(--veil),url('../images/bg/membership-m.webp')}
+  .contact-section::before{background-image:var(--veil),url('../images/bg/contact-m.webp')}
+}
+
+/* Headings and small gold text that stay clear on the lighter green */
+.section-head.light .section-badge.gold{background:rgba(6,30,16,.62);color:#f6d865;border:1px solid rgba(232,197,71,.5)}
+.section-head.light .section-title{text-shadow:0 3px 22px rgba(0,0,0,.45)}
+.section-sub.white{color:rgba(255,255,255,.96);text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.tl-year,.event-category,.event-tag,.pe-cat,.pe-eyebrow,.live-next-label,.live-next-event .lne-date,.gold-tier .tier-badge,.ci h4,.mem-price,.recurring-summary strong,.lp-tab:hover,.lp-tab.active{color:#ffdf70}
+
+/* Frosted cards, brighter text */
+.tl-card{background:rgba(255,255,255,.1);border-color:rgba(232,197,71,.28);box-shadow:0 18px 40px rgba(6,28,15,.2)}
+.tl-card:hover{background:rgba(255,255,255,.14)}
+.tl-present{background:rgba(232,197,71,.14);border-color:rgba(232,197,71,.55)}
+.chair-feature{background:linear-gradient(135deg,rgba(232,197,71,.2),rgba(255,255,255,.07) 55%);border-color:rgba(232,197,71,.5)}
+.board-card{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.06));border-color:rgba(232,197,71,.32)}
+@media (hover:none){.board-bio{background:transparent}}
+.donor-tier.platinum{background:rgba(255,255,255,.1);border-color:rgba(229,228,226,.38)}
+.donor-tier.gold-tier{background:rgba(232,197,71,.13);border-color:rgba(232,197,71,.45)}
+.donor-tier.silver-tier{background:rgba(255,255,255,.08);border-color:rgba(192,192,192,.38)}
+.donor-cta-box,.event-card,.pe-showcase{background:rgba(255,255,255,.11);border-color:rgba(232,197,71,.34)}
+.livestream-box,.videos-coming-soon,.video-feature,.video-card,.live-next-event,.membership-benefits-bar,.membership-card,.membership-form-wrap,.recurring-wrap,.contact-form-wrap{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.recurring-wrap{border-color:rgba(232,197,71,.45)}
+.membership-card.featured{background:rgba(232,197,71,.15);border-color:rgba(232,197,71,.6)}
+.tl-card p,.chair-bio,.donor-name,.donor-cta-box p,.event-meta,.event-desc,.event-full-info,.pe-meta,.pe-desc,.videos-coming-soon p,.live-next-event p,.vsl-title,.vsb-text p,.video-feature-info p,.live-admin-note p,.mb-benefit span,.mem-feature,.recurring-sub,.rec-amt-btn,.recurring-summary,.contact-info p,.form-group label{color:rgba(255,255,255,.93)}
+.committee-note,.donor-placeholder,.video-card-info span,.mem-period,.recurring-note,.rec-custom-dollar{color:rgba(255,255,255,.82)}
+.lp-tab,.rec-period-btn{color:rgba(255,255,255,.9)}
+.lp-tab{border-color:rgba(255,255,255,.3)}
+.lp-tab:hover,.lp-tab.active{border-color:#ffdf70}
+.rec-period-btn.active,.rec-amt-btn.active{color:var(--green-dark)}
+.contact-section .form-group input,.contact-section .form-group select,.contact-section .form-group textarea,.membership-section .form-group input,.membership-section .form-group select,.membership-section .form-group textarea,.rec-chapter-select{background-color:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
+.contact-section .form-group input::placeholder,.contact-section .form-group textarea::placeholder,.membership-section .form-group input::placeholder,.membership-section .form-group textarea::placeholder,.rec-custom-input::placeholder{color:rgba(255,255,255,.66)}
+
+/* Footer and top bar in the same lighter family */
+.footer{background:linear-gradient(180deg,rgba(21,80,47,.93),rgba(17,66,39,.97)),url('../images/bg/campus-soft.webp') center/cover}
+.footer-desc,.footer-col ul a,.footer-newsletter p,.footer-socials a{color:rgba(255,255,255,.88)}
+.footer-501c3 small{color:rgba(255,255,255,.82)}
+.footer-links-extra,.footer-bottom p{color:rgba(255,255,255,.72)}
+.footer-est,.footer-links-extra a,.footer-bottom a{color:#ffdf70}
+.footer-socials a{border-color:rgba(255,255,255,.32)}
+.navbar.scrolled{background:rgba(17,68,40,.95)}
+
+/* Labels that were too faint on the lighter green */
+.founders-names,.founders-photo-caption,.price-amount,.btn-event-more,.events-section .btn-gold-outline,.videos-section .section-badge.gold{color:#ffdf70}
+.videos-section .section-badge.gold{background:rgba(6,30,16,.62)}
+.events-section .btn-gold-outline{border-color:#ffdf70}
+.events-section .btn-gold-outline:hover{color:var(--green-dark)}
+.founders-text p,.membership-features li,.ns-meta,.live-placeholder p{color:rgba(255,255,255,.95)}
+.founders-quote{color:rgba(255,255,255,.88)!important}
+.price-period{color:rgba(255,255,255,.88)}
+.platinum .tier-badge,.gold-tier .tier-badge,.silver-tier .tier-badge{background:rgba(6,30,16,.5)}
+.platinum .tier-badge{color:#fff}
+.silver-tier .tier-badge{color:#e9eef0}
+.videos-section .live-indicator{background:rgba(70,6,6,.6);border-color:rgba(255,140,140,.55)}
+.videos-section #live-status-text{color:#ffc4c4}
+
+/* The footer showed "You're subscribed!" to everyone: a later card style overrode its hidden state */
+#nl-success{display:none}
+.events-section .event-tag,.videos-section .lp-tab.active{background:rgba(6,30,16,.5)}
+.pe-showcase,.recurring-wrap{background:rgba(255,255,255,.08)}
+.sms-consent-text{color:rgba(255,255,255,.94)}
+.recurring-note,.video-sub-banner .vsb-text p{color:rgba(255,255,255,.93)}
+/* No upcoming events listed: close the empty space above Past Events */
+.events-grid:not(:has(*))+.past-events{margin-top:0}
