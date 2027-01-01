@@ -197,31 +197,7 @@ const CALUNAH_CONFIG = {
   ],
 
   /* ---------- Donors & Partners ---------- */
-  donors: {
-    platinum: [
-      'Adventist Health System',
-      'Haitian American Foundation for Education',
-      'Caribbean Adventist Fellowship',
-      'UAH Office of Advancement'
-    ],
-    gold: [
-      'Dr. & Mrs. Pierre Ollivier',
-      'Boisrond Family Foundation',
-      'Miami Haitian Community Trust',
-      'Church of God Foundation',
-      'New England Adventist Conference'
-    ],
-    silver: [
-      'First Haitian SDA Church, Miami',
-      'Haitian Physicians Abroad',
-      'Caribbean Development Initiative',
-      'Friends of UAH, New York Chapter',
-      'Dr. Mireille Desroches',
-      'Augustin & Associates Law Group',
-      'Toussaint Family Trust',
-      'Haitian Nurses Association of America'
-    ]
-  },
+  donors: { platinum: [], gold: [], silver: [] },
 
   // Scholar stories, testimonials, and partner logos are admin-managed and
   // load from data/*.json. Empty by default so each section stays hidden
@@ -242,7 +218,7 @@ const CALUNAH_CONFIG = {
         'CALUNAH digital newsletter',
         'Access to alumni network',
         'Invitation to virtual events',
-        'UAH alumni email directory'
+        'UNAH alumni email directory'
       ],
       cta:      'Join Free',
       featured: false
@@ -1044,19 +1020,30 @@ function buildChapters() {
    9. DONORS & PARTNERS BUILDER
    ============================================================ */
 function buildDonors() {
+  let shown = 0;
   const renderTier = (id, names) => {
     const el = qs(`#donors-${id}`);
     if (!el) return;
-    el.innerHTML = names.map(n => `
+    const list = names || [];
+    el.innerHTML = list.map(n => `
       <div class="donor-name" data-aos="fade-right">
         <i class="fas fa-check-circle"></i> ${n}
       </div>
     `).join('');
+    // A tier stays hidden until it has at least one name
+    el.closest('.donor-tier').style.display = list.length ? '' : 'none';
+    if (list.length) shown++;
   };
 
   renderTier('platinum', CALUNAH_CONFIG.donors.platinum);
   renderTier('gold',     CALUNAH_CONFIG.donors.gold);
   renderTier('silver',   CALUNAH_CONFIG.donors.silver);
+
+  const grid = qs('.donor-tiers');
+  if (grid) {
+    grid.style.display = shown ? '' : 'none';
+    grid.style.setProperty('--tiers', shown || 3);   // keeps one or two tiers centred
+  }
 }
 
 
@@ -3544,7 +3531,7 @@ const CALUNAH_LANG = {
     'mem.feat.student.0':  'CALUNAH digital newsletter',
     'mem.feat.student.1':  'Access to alumni network',
     'mem.feat.student.2':  'Invitation to virtual events',
-    'mem.feat.student.3':  'UAH alumni email directory',
+    'mem.feat.student.3':  'UNAH alumni email directory',
     'mem.feat.associate.0':'Everything in Student',
     'mem.feat.associate.1':'Membership certificate',
     'mem.feat.associate.2':'Chapter meeting access',
@@ -3954,7 +3941,7 @@ const CALUNAH_LANG = {
     'mem.feat.student.0':  'Bulletin numérique CALUNAH',
     'mem.feat.student.1':  'Accès au réseau alumni',
     'mem.feat.student.2':  'Invitation aux événements virtuels',
-    'mem.feat.student.3':  'Annuaire e-mail alumni UAH',
+    'mem.feat.student.3':  'Annuaire e-mail alumni UNAH',
     'mem.feat.associate.0':'Tout dans Étudiant',
     'mem.feat.associate.1':'Certificat d\'adhésion',
     'mem.feat.associate.2':'Accès aux réunions de chapitre',
@@ -4364,7 +4351,7 @@ const CALUNAH_LANG = {
     'mem.feat.student.0':  'Bilten nimerik CALUNAH',
     'mem.feat.student.1':  'Aksè nan rezo alumni',
     'mem.feat.student.2':  'Envitasyon pou evènman vityèl',
-    'mem.feat.student.3':  'Anyè imèl alumni UAH',
+    'mem.feat.student.3':  'Anyè imèl alumni UNAH',
     'mem.feat.associate.0':'Tout nan Etidyan',
     'mem.feat.associate.1':'Sètifika manmbèchip',
     'mem.feat.associate.2':'Aksè nan reyinyon chapit',

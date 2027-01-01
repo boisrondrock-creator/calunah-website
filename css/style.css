@@ -492,7 +492,7 @@ img{max-width:100%;display:block} a{text-decoration:none;color:inherit} ul{list-
    DONORS & PARTNERS
 ════════════════════════════════════════ */
 .donors-section{background:var(--green-dark);position:relative;overflow:hidden}
-.donor-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;margin-bottom:3rem}
+.donor-tiers{display:grid;grid-template-columns:repeat(var(--tiers,3),1fr);gap:1.75rem;max-width:calc(var(--tiers,3)*400px);margin:0 auto 3rem}
 .donor-tier{border-radius:var(--radius-lg);padding:2rem;text-align:center}
 .donor-tier.platinum{background:rgba(229,228,226,.06);border:1px solid rgba(229,228,226,.2)}
 .donor-tier.gold-tier{background:rgba(201,162,39,.07);border:1px solid rgba(201,162,39,.25)}
